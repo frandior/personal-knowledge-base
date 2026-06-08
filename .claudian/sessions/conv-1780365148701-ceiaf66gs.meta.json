@@ -1,0 +1,24 @@
+{
+  "id": "conv-1780365148701-ceiaf66gs",
+  "providerId": "claude",
+  "title": "解答 Karatohy 的身份",
+  "titleGenerationStatus": "success",
+  "createdAt": 1780365148751,
+  "updatedAt": 1780365171302,
+  "lastResponseAt": 1780365171302,
+  "sessionId": "a50d3e44-d17e-4727-8fa9-4dbec966cc4d",
+  "providerState": {
+    "providerSessionId": "a50d3e44-d17e-4727-8fa9-4dbec966cc4d"
+  },
+  "currentNote": "README.md",
+  "usage": {
+    "model": "haiku",
+    "inputTokens": 28988,
+    "cacheCreationInputTokens": 0,
+    "cacheReadInputTokens": 0,
+    "contextWindow": 200000,
+    "contextTokens": 28988,
+    "percentage": 14,
+    "contextWindowIsAuthoritative": true
+  }
+}
