@@ -21,11 +21,11 @@ tags:
 - **顶层** - E2E：少但全面，验证关键用户流程
 
 ### 前端测试工具栈
-| 层级 | 推荐工具 | 技术点 |
-|------|---------|--------|
-| 单元测试 | Vitest | vitest + @vitest/coverage-v8 + @testing-library/vue + jsdom |
-| 集成测试 | Cypress | API 请求测试、页面交互 |
-| E2E | Playwright | 模拟用户操作、多浏览器支持 |
+| 层级   | 推荐工具       | 技术点                                                         |
+| ---- | ---------- | ----------------------------------------------------------- |
+| 单元测试 | Vitest     | vitest + @vitest/coverage-v8 + @testing-library/vue + jsdom |
+| 集成测试 | Cypress    | API 请求测试、页面交互                                               |
+| E2E  | Playwright | 模拟用户操作、多浏览器支持                                               |
 
 ### Vitest 快速配置
 ```ts
@@ -53,7 +53,7 @@ test('User can login', async ({ page }) => {
 ```
 
 ## 引用来源
-- [[../raw/Back-end/Unit Tests.md]]
+- [[../raw/Front-end/Tests.md]]
 
 ## 关联页面
 - [[spring]]（Spring Boot 测试集成）

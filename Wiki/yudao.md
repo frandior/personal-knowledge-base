@@ -2,7 +2,7 @@
 title: Yudao Cloud 开发笔记
 status: ready
 owners: 个人知识库
-source_count: 1
+source_count: 2
 last_reviewed: 2026-06-08
 sensitivity: internal
 tags:
@@ -39,8 +39,17 @@ Yudao Cloud 微服务开发框架的定制增强和常见开发约定，包含 B
 })
 ```
 
+### 安全配置
+- **免登陆 URL**：`yudao.security.permit-all_urls` 配置白名单，或使用 `@PermitAll` 注解
+- **登录校验**：`@PreAuthenticated` 注解标记需认证接口
+- **自定义规则**：扩展抽象类 `AuthorizeRequestsCustomizer`
+- **三方登录**：集成 JustAuth 组件
+
+> 详见 [[../raw/Back-end/yudao.md]]
+
 ## 引用来源
 - [[../raw/Back-end/Yudao Cloud.md]]
+- [[../raw/Back-end/yudao.md]]
 
 ## 关联页面
 - [[mybatis]]

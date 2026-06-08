@@ -47,6 +47,7 @@ ENTRYPOINT java -jar /tmp/app.jar     # 启动命令
 
 ## 关联页面
 - [[elasticsearch]]（ES 使用 Docker 部署）
+- [[resource]]（Docker 镜像快速部署参考）
 
 ## 待补充/疑问
 - Docker 网络模式（bridge/host/overlay）详解

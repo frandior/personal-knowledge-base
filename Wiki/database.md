@@ -55,6 +55,8 @@ MySQL 数据库从安装部署到开发运维的系统知识，包含 SQL 四类
 ## 关联页面
 - [[spring]]
 - [[mybatis]]
+- [[practice]]
+- [[resource]]
 
 ## 待补充/疑问
 - MySQL 8.0 新特性（窗口函数、CTE）待补充

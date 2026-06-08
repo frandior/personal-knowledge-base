@@ -4,13 +4,12 @@
   "title": "Adapt personal wiki for agent use",
   "titleGenerationStatus": "success",
   "createdAt": 1780904947034,
-  "updatedAt": 1780905457290,
+  "updatedAt": 1780905520660,
   "lastResponseAt": 1780905457290,
   "sessionId": "0c4fba49-c33d-421d-98d2-5295aab4b430",
   "providerState": {
     "providerSessionId": "0c4fba49-c33d-421d-98d2-5295aab4b430"
   },
-  "currentNote": "CLAUDE.md",
   "usage": {
     "model": "opus",
     "inputTokens": 152,

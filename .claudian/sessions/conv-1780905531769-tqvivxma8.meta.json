@@ -1,0 +1,23 @@
+{
+  "id": "conv-1780905531769-tqvivxma8",
+  "providerId": "claude",
+  "title": "Lint Wiki knowledge base",
+  "titleGenerationStatus": "success",
+  "createdAt": 1780905531769,
+  "updatedAt": 1780906286228,
+  "lastResponseAt": 1780906286228,
+  "sessionId": "0fec5528-c9cd-497f-995c-ce66ba4a6f0b",
+  "providerState": {
+    "providerSessionId": "0fec5528-c9cd-497f-995c-ce66ba4a6f0b"
+  },
+  "usage": {
+    "model": "opus",
+    "inputTokens": 358,
+    "cacheCreationInputTokens": 0,
+    "cacheReadInputTokens": 85376,
+    "contextWindow": 1000000,
+    "contextTokens": 85734,
+    "percentage": 9,
+    "contextWindowIsAuthoritative": true
+  }
+}

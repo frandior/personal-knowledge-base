@@ -31,7 +31,6 @@ Raw/ 目录下全部原始素材的索引。标注每个文件的摄入状态（
 | [[Yudao]] | Yudao Cloud 基础：BaseMapperX/MapStruct | ✅ 已摄入 | [[yudao]] |
 | [[Yudao Cloud]] | Yudao Cloud 进阶：微服务模块/Feign/RPC | ✅ 已摄入 | [[yudao]] |
 | [[Architecture Design]] | 架构设计：OAuth2/JWT/SSO/分布式事务 | ✅ 已摄入 | [[architecture]] |
-| [[Unit Tests]] | 后端测试：JUnit/Mockito | ⚠️ 部分 | [[testing]]（待补充 Java 生态） |
 | [[Intellij]] | IntelliJ IDEA 配置与快捷键 | ❌ 未摄入 | 建议补充 [[resource]] |
 
 ### 🟡 Front-end（前端技术）
@@ -52,6 +51,7 @@ Raw/ 目录下全部原始素材的索引。标注每个文件的摄入状态（
 | [[Vue Plugin]] | Vue 插件开发 | ❌ 未摄入 | 建议并入 `vue3` |
 | [[Uni-app]] | Uni-app 跨端开发 | ❌ 未摄入 | 建议新建 `uni-app` |
 | [[Weapp]] | 微信小程序开发 | ❌ 未摄入 | 建议新建 `weapp` |
+| [[Tests]] | 前端测试工具链：Vitest → Cypress → Playwright | ✅ 已摄入 | [[../Wiki/testing]] |
 
 ### 🔵 Base（基础理论）
 
@@ -84,14 +84,14 @@ Raw/ 目录下全部原始素材的索引。标注每个文件的摄入状态（
 
 | 分类 | 文件数 | 已摄入 | 未摄入 |
 |------|--------|--------|--------|
-| Back-end | 14 | 13 | 1 |
-| Front-end | 14 | 0 | 14 |
+| Back-end | 13 | 12 | 1 |
+| Front-end | 15 | 1 | 14 |
 | Base | 4 | 0 | 4 |
 | Utils | 6 | 0 | 6 |
 | Project Management | 2 | 0 | 2 |
 | **合计** | **40** | **13** | **27** |
 
-> 注：统计数据不含本 Index.md，Unit Tests.md 按"部分摄入"计为已摄入。
+> 注：统计数据不含本 Index.md。Tests.md 已从 Back-end 移入 Front-end。
 
 ## 摄入优先级建议
 
@@ -106,7 +106,7 @@ Raw/ 目录下全部原始素材的索引。标注每个文件的摄入状态（
 ### 第二批（中优先级，建议逐批摄入）
 | 优先级 | 分类 | 文件数 | 建议策略 |
 |--------|------|--------|---------|
-| 🟡 | Front-end/ | 14 | 先摄入 Vue3/TS/Vite 核心三件，建立 `frontend-overview` 索引 |
+| 🟡 | Front-end/ | 15 | 先摄入 Vue3/TS/Vite 核心三件，建立 `frontend-overview` 索引 |
 | 🟡 | Utils/ | 6 | Git + Claude Code 优先，其余按需 |
 
 ### 第三批（低优先级，按需摄入）
@@ -123,4 +123,4 @@ Raw/ 目录下全部原始素材的索引。标注每个文件的摄入状态（
 
 ## 待补充/疑问
 - 部分文件一句话描述基于文件名推断，摄入时需读全文确认
-- Front-end/ 14 个文件需建立 `frontend-overview` Wiki 页面作为入口
+- Front-end/ 15 个文件需建立 `frontend-overview` Wiki 页面作为入口

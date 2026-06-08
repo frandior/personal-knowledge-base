@@ -1,6 +1,7 @@
 ---
 title: Wiki 页面索引
 status: ready
+owners: 个人知识库
 source_count: 0
 last_reviewed: 2026-06-08
 sensitivity: internal

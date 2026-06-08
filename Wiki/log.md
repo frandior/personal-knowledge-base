@@ -1,6 +1,7 @@
 ---
 title: 操作日志
 status: ready
+owners: 个人知识库
 source_count: 0
 last_reviewed: 2026-06-08
 sensitivity: internal
@@ -79,6 +80,52 @@ grep "^## \[" log.md | tail -5
   - `dup-002`：architecture.md Spring Security 待补充 → 改为引用 `[[spring]]`
   - `link-003`：Index.md 关联矩阵同步更新（4 行变更）；孤立页面检查清零
 - **涉及文件**：Template.md, 全部 13 个内容页, Index.md, testing.md, mybatis.md, architecture.md, spring.md, Practice.md
+
+## [2026-06-08] lint | 全量 Wiki 质量检查（第二轮）
+- **触发**：执行 `Prompt/Lint.md` 校验流程
+- **检查范围**：13 个内容页 + 2 个元信息页 + Template + Raw/Index（素材清单验证）
+- **发现问题**：12 个（🔴高 2 / 🟡中 6 / 🟢低 4）
+  - `ref-003` 🔴：yudao.md 的 source_count 不匹配（应为 2，实际 1），遗漏 Raw yudao.md 引用
+  - `fmt-003` 🔴：java-core.md 缺少 owners 字段
+  - `content-001` 🟡：testing.md 引用来源（后端 JUnit/Mockito）与页面内容（前端 Vitest/Playwright）方向不匹配
+  - `fmt-004` 🟡：java-core.md title 仍为 "核心概念"（Concepts.md 遗留值）
+  - `link-004` 🟡：database.md 缺 [[practice]] + [[resource]] 出链
+  - `link-005` 🟡：docker.md 缺 [[resource]] 出链
+  - `link-006` 🟡：Index.md 关联矩阵中 database + docker 行的出链与实际页面不符
+  - `fmt-005` 🟡：Index.md + log.md 缺 owners 字段
+  - `dup-003` 🟢：message-queue + yudao 核心内容偏少
+  - `fmt-006` 🟢：raw/ 路径大小写不一致
+  - `fmt-007` 🟢：Entities/Practice/Resource 文件名大小写与其他页面不一致
+  - `style-001` 🟢：java-core title 过于宽泛
+- **前瞻性建议**：17 项补充来源、8 个建议新建页面、5 个探索方向
+- **趋势**：相比上次 lint（🔴3 🟡6），高优减少 1 个（上次的 link-001/ref-001/ref-002 均已修复）
+- **报告**：[[../Report/20260608-1601-lint-report.md]]
+
+## [2026-06-08] fix | 修复第二轮 Lint 发现的全部高优和中优问题
+- **触发**：[[../Report/20260608-1601-lint-report.md]] 修复建议
+- **修复内容**：
+  - `ref-003` 🔴：yudao.md `source_count: 1` → `2`，补充 `[[../raw/Back-end/yudao.md]]` 引用 + 新增「安全配置」章节（免登陆/登录校验/自定义规则/三方登录）
+  - `fmt-003` 🔴：java-core.md 补充 `owners: 个人知识库`
+  - `fmt-004` 🟡：java-core.md `title` "核心概念" → "Java 核心概念"
+  - `content-001` 🟡：**已解决** — 用户将 `Unit Tests.md` 从 Back-end 移至 Front-end → `Tests.md`，testing.md 引用路径 + Raw/Index 同步更新（见下一日志条目）
+  - `link-004` 🟡：database.md 关联页面补充 `[[practice]]` + `[[resource]]`
+  - `link-005` 🟡：docker.md 关联页面补充 `[[resource]]`
+  - `link-006` 🟡：随 link-004/005 修复自动解决（Index 关联矩阵与实际页面出链已对齐）
+  - `fmt-005` 🟡：Index.md + log.md 补充 `owners: 个人知识库`
+- **暂缓项目**：
+  - `fmt-006` 🟢：raw/ → Raw/ 路径大小写（涉及 13 个文件 22 处引用，Windows 无影响）
+  - `fmt-007` 🟢：Entities/Practice/Resource 文件名大写（涉及 3 次文件重命名 + 多处引用更新，风险高于收益）
+  - `dup-003` 🟢：message-queue 内容偏少（待补充方向已明确，有素材后自然扩充）
+- **涉及文件**：yudao.md, java-core.md, database.md, docker.md, Index.md, log.md
+
+## [2026-06-08] sync | 同步 Raw/ 目录结构调整 + Raw/Index 修正
+- **触发**：用户将 `Raw/Back-end/Unit Tests.md` 移至 `Raw/Front-end/Tests.md`
+- **修复内容**：
+  - `testing.md` 引用来源：`[[Tests]]`（Obsidian 自动简写）→ `[[../raw/Front-end/Tests.md]]`（显式路径）
+  - `Raw/Index.md`：Tests 条目从 Back-end 移至 Front-end；描述更正为"前端测试工具链：Vitest → Cypress → Playwright"；摄入状态"⚠️ 部分"→"✅ 已摄入"；链接目标 `[[../Wiki/testing]]`
+  - `Raw/Index.md` 统计：Back-end 14→13 / 已摄入 13→12；Front-end 14→15 / 已摄入 0→1；合计 40 不变
+  - `Raw/Index.md` 注释和前端文件计数同步更新
+- **涉及文件**：testing.md, Raw/Index.md
 
 ## 引用来源
 - 本文档为项目元信息，不引用外部 Raw 素材
