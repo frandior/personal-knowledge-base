@@ -7,6 +7,9 @@
 # ===== 头脑风暴/设计辅助文件 =====
 .superpowers/
 
+# ===== Claude Code 对话历史（不传） =====
+.claudian
+
 # ===== 常见不需要的杂项 =====
 .DS_Store
 Thumbs.dba
