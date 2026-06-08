@@ -1620,6 +1620,24 @@ ThreadPoolExecutor threadPool = new ThreadPoolExecutor(
 	new ThreadPoolExecutor.AbortPolicy() // handler 拒绝策略
 )
 ```
+> 使用示例
+```java
+// void
+threadPool.execute(() -> {
+	// todo
+});
+// return T
+Future<T> submit(Callable<T> task);
+
+Callable<Integer> task = () -> {
+    Thread.sleep(1000);
+    return 1 + 2;
+};
+Future<Integer> future = executor.submit(task);
+
+// 等待任务完成或者超时
+Integer result = future.get(3, TimeUnit.SECONDS); 
+```
 > 运行机制
 
 ```mermaid
@@ -1643,11 +1661,25 @@ graph TD
     style J fill:#ffebee,stroke:#c62828
     style G fill:#fff3e0,stroke:#e65100
 ```
+> 拒绝策略
+
+* AbortPolicy（default）抛异常
+* CallerRunsPolicy（recommend）调用者线程执行
+* DiscardPolicy 直接丢弃
+* DiscardOldestPolicy 丢弃最老任务
+
 > 执行结束
 * 线程池回收超过keepAliveTime的空闲线程
 * 直到剩余线程数为 corePoolSize
+* 任务出错，回收线程并重新创建一个
 可知：核心线程不是固定的
 
+> 关闭
+```java
+executor.shutdown();        // 停止接收新任务，等旧任务执行完
+// 或
+executor.shutdownNow();    // 立刻中断所有任务
+```
 ## 网络
 ### IP对象
 > InetAddress 自动创建ipv4或者ipv6的子类
