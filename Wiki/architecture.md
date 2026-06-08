@@ -22,10 +22,10 @@ tags:
 4. 请求头携带 token 访问资源
 
 ### JWT 结构（三段 Base64，以 `.` 分割）
-| 部分 | 内容 |
-|------|------|
-| Header | `{"typ":"JWT","alg":"HS256"}` |
-| Payload | 用户信息 + 过期时间等声明 |
+| 部分        | 内容                                 |
+| --------- | ---------------------------------- |
+| Header    | `{"typ":"JWT","alg":"HS256"}`      |
+| Payload   | 用户信息 + 过期时间等声明                     |
 | Signature | HMACSHA256(header.payload, secret) |
 
 ### SSO 三种模式对比

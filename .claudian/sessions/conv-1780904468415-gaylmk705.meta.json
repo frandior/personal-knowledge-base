@@ -1,0 +1,23 @@
+{
+  "id": "conv-1780904468415-gaylmk705",
+  "providerId": "claude",
+  "title": "构思工作流重构与原子笔记法",
+  "titleGenerationStatus": "success",
+  "createdAt": 1780904468415,
+  "updatedAt": 1780904892334,
+  "lastResponseAt": 1780904840624,
+  "sessionId": "823d1efc-7ecd-4965-ba88-3e7d517ac7a4",
+  "providerState": {
+    "providerSessionId": "823d1efc-7ecd-4965-ba88-3e7d517ac7a4"
+  },
+  "usage": {
+    "model": "opus",
+    "inputTokens": 53,
+    "cacheCreationInputTokens": 0,
+    "cacheReadInputTokens": 56704,
+    "contextWindow": 1000000,
+    "contextTokens": 56757,
+    "percentage": 6,
+    "contextWindowIsAuthoritative": true
+  }
+}

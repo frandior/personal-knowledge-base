@@ -4,8 +4,8 @@
   "title": "Brainstorm atomic note refactor for Raw files",
   "titleGenerationStatus": "success",
   "createdAt": 1780903894095,
-  "updatedAt": 1780904000659,
-  "lastResponseAt": 1780904000658,
+  "updatedAt": 1780904394936,
+  "lastResponseAt": 1780904240621,
   "sessionId": "8d211e8a-52b5-4823-abec-2ca6cb206832",
   "providerState": {
     "providerSessionId": "8d211e8a-52b5-4823-abec-2ca6cb206832"
@@ -13,11 +13,11 @@
   "currentNote": "Raw/Utils/Zettelkasten （原子笔记法）.md",
   "usage": {
     "model": "opus",
-    "inputTokens": 88,
+    "inputTokens": 481,
     "cacheCreationInputTokens": 0,
-    "cacheReadInputTokens": 39936,
+    "cacheReadInputTokens": 40320,
     "contextWindow": 1000000,
-    "contextTokens": 40024,
+    "contextTokens": 40801,
     "percentage": 4,
     "contextWindowIsAuthoritative": true
   }

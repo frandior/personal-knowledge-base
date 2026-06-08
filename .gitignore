@@ -4,6 +4,9 @@
 # 如果你库里有 Obsidian 的废纸篓（可选排除）
 .trash/
 
+# ===== 头脑风暴/设计辅助文件 =====
+.superpowers/
+
 # ===== 常见不需要的杂项 =====
 .DS_Store
 Thumbs.dba
