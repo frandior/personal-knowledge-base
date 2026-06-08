@@ -1643,7 +1643,10 @@ graph TD
     style J fill:#ffebee,stroke:#c62828
     style G fill:#fff3e0,stroke:#e65100
 ```
-
+> 执行结束
+* 线程池回收超过keepAliveTime的空闲线程
+* 直到剩余线程数为 corePoolSize
+可知：核心线程不是固定的
 
 ## 网络
 ### IP对象
