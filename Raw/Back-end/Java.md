@@ -1607,6 +1607,20 @@ public static void main(String[] args){
 ```java
 int count = Runtime.getRuntime().availableProcessors() 
 ```
+> 初始化
+
+```java
+ThreadPoolExecutor threadPool = new ThreadPoolExecutor(
+	5,  //corePoolSize 核心线程数
+	10, //maximumPoolSize 最大线程数
+	0L, //keepAliveTime 非核心线程的空闲存活时间
+	TimeUnit.SEONDS, //unit 时间单位
+	new ArrayBlockingQueue<Runnable>(10), //workQueue 工作队列
+	EXecutors.defaultThreadFactory(), //threadFactory 线程工厂
+	new ThreadPoolExecutor.AbortPolicy() // handler 拒绝策略
+)
+```
+
 ## 网络
 ### IP对象
 > InetAddress 自动创建ipv4或者ipv6的子类
