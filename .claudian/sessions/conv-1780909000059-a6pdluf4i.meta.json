@@ -4,8 +4,8 @@
   "title": "Implement thread pool task allocation mermaid",
   "titleGenerationStatus": "success",
   "createdAt": 1780909000059,
-  "updatedAt": 1780909037804,
-  "lastResponseAt": 1780909037804,
+  "updatedAt": 1780914946448,
+  "lastResponseAt": 1780914946448,
   "sessionId": "91f0ec61-115f-42fd-bb14-1e08272ea131",
   "providerState": {
     "providerSessionId": "91f0ec61-115f-42fd-bb14-1e08272ea131"
@@ -13,12 +13,12 @@
   "currentNote": "Raw/Back-end/Java.md",
   "usage": {
     "model": "haiku",
-    "inputTokens": 452,
+    "inputTokens": 158,
     "cacheCreationInputTokens": 0,
-    "cacheReadInputTokens": 34048,
+    "cacheReadInputTokens": 49920,
     "contextWindow": 200000,
-    "contextTokens": 34500,
-    "percentage": 17,
+    "contextTokens": 50078,
+    "percentage": 25,
     "contextWindowIsAuthoritative": true
   }
 }

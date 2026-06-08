@@ -88,7 +88,7 @@ Wiki 知识库的统一导航页面。整合分类索引、状态概览、页面
 
 | 页面 | 关联页面（出链） |
 |------|-----------------|
-| [[java-core]] | spring, mybatis, database |
+| [[java-core]] | spring, mybatis, database, architecture |
 | [[spring]] | java-core, database, message-queue, testing |
 | [[mybatis]] | spring, database, yudao |
 | [[database]] | spring, mybatis, practice, resource |

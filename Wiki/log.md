@@ -46,6 +46,18 @@ grep "^## \[" log.md | tail -5
   - `ref-001` 🔴：architecture.md 的 source_count 不匹配
   - `ref-002` 🔴：Concepts.md 的 source_count 不匹配
   - `fmt-001` 🟡：全部页面含未定义的 `owners` 字段
+
+## [2026-06-08] ingest | 线程池知识摄入
+- **来源**：`Raw/Back-end/Java.md` — 线程池章节（含构造参数、Mermaid 流程图、拒绝策略）
+- **涉及页面**：[[java-core.md]] — 扩展「多线程」子章节
+- **变更内容**：
+  - 多线程创建方式展开为表格（Thread / Runnable / Callable+FutureTask）
+  - 同步机制增加 `synchronized` vs `ReentrantLock` 对比
+  - 新增 ThreadPoolExecutor 完整说明（7 参数表格 + 4 步决策链 + 4 种拒绝策略）
+  - 新增任务提交方式 `execute()` vs `submit()`
+  - 新增 2 条待补充项（动态调参、Worker 实现细节）
+- **diff 文件**：[[../Diff/20260608-1834-wiki-ingest-java-threadpool.diff]]
+- **备注**：Mermaid 流程图已直接写入 Raw/ 素材中，Wiki 通过 [[../raw/Back-end/Java.md#线程池]] 引用
   - `fmt-002` 🟡：全部页面缺失 `tags` 字段
   - `dup-001` 🟡：BaseMapperX 在 mybatis + yudao 中重复
   - `link-002` 🟡：testing 页面孤立
