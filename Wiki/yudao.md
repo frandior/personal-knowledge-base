@@ -45,11 +45,11 @@ Yudao Cloud 微服务开发框架的定制增强和常见开发约定，包含 B
 - **自定义规则**：扩展抽象类 `AuthorizeRequestsCustomizer`
 - **三方登录**：集成 JustAuth 组件
 
-> 详见 [[../raw/Back-end/yudao.md]]
+> 详见 [[Yudao Cloud]]
 
 ## 引用来源
 - [[../raw/Back-end/Yudao Cloud.md]]
-- [[../raw/Back-end/yudao.md]]
+- [[Yudao Cloud]]
 
 ## 关联页面
 - [[mybatis]]

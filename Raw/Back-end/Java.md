@@ -1620,6 +1620,30 @@ ThreadPoolExecutor threadPool = new ThreadPoolExecutor(
 	new ThreadPoolExecutor.AbortPolicy() // handler 拒绝策略
 )
 ```
+> 运行机制
+
+```mermaid
+graph TD
+    A["新任务提交<br>submit() / execute()"] --> B{"核心线程数 &lt; corePoolSize？"}
+    B -->|"是"| C["创建核心线程<br>执行任务"]
+    B -->|"否"| D{"核心线程是否<br>有处于空闲的？"}
+    D -->|"是"| E["分配任务给<br>空闲核心线程"]
+    D -->|"否"| F{"阻塞队列<br>是否已满？"}
+    F -->|"否"| G["任务进入阻塞队列<br>等待空闲线程取出"]
+    F -->|"是"| H{"当前线程数<br>&lt; maximumPoolSize？"}
+    H -->|"是"| I["创建临时线程<br>（非核心线程）执行任务"]
+    H -->|"否"| J["执行拒绝策略<br>RejectedExecutionHandler"]
+
+    C --> K["任务执行完毕"]
+    E --> K
+    I --> K
+    G -.-> L["空闲线程从队列取出任务"] --> K
+
+    style A fill:#e1f5fe,stroke:#0288d1
+    style J fill:#ffebee,stroke:#c62828
+    style G fill:#fff3e0,stroke:#e65100
+```
+
 
 ## 网络
 ### IP对象

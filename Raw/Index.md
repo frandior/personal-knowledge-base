@@ -28,8 +28,8 @@ Raw/ 目录下全部原始素材的索引。标注每个文件的摄入状态（
 | [[RabbitMQ]] | 消息队列：五种工作模式/Spring集成 | ✅ 已摄入 | [[message-queue]] |
 | [[Docker]] | 容器技术：命令/数据卷/Dockerfile/Compose | ✅ 已摄入 | [[docker]] |
 | [[Elasticsearch]] | 全文搜索：倒排索引/Mapping/IK分词器 | ✅ 已摄入 | [[elasticsearch]] |
-| [[Yudao]] | Yudao Cloud 基础：BaseMapperX/MapStruct | ✅ 已摄入 | [[yudao]] |
-| [[Yudao Cloud]] | Yudao Cloud 进阶：微服务模块/Feign/RPC | ✅ 已摄入 | [[yudao]] |
+| [[Yudao Cloud]] | Yudao Cloud 基础：BaseMapperX/MapStruct | ✅ 已摄入 | [[Yudao Cloud]] |
+| [[Yudao Cloud]] | Yudao Cloud 进阶：微服务模块/Feign/RPC | ✅ 已摄入 | [[Yudao Cloud]] |
 | [[Architecture Design]] | 架构设计：OAuth2/JWT/SSO/分布式事务 | ✅ 已摄入 | [[architecture]] |
 | [[Intellij]] | IntelliJ IDEA 配置与快捷键 | ❌ 未摄入 | 建议补充 [[resource]] |
 
