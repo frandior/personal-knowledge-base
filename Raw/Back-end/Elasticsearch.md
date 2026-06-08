@@ -238,13 +238,10 @@ docker volume inspect es-plugins
 
 下面我们需要把课前资料中的ik分词器解压缩，重命名为ik
 
-![image-20210506110249144](assets/image-20210506110249144.png)
-
 ### 3）上传到es容器的插件数据卷中
 
 也就是`/var/lib/docker/volumes/es-plugins/_data `：
 
-![image-20210506110704293](assets/image-20210506110704293.png)
 
 
 
@@ -362,7 +359,6 @@ GET /_analyze
 
 1）打开IK分词器config目录：
 
-![image-20210506112225508](assets/image-20210506112225508.png)
 
 2）在IKAnalyzer.cfg.xml配置文件内容添加：
 
@@ -391,8 +387,6 @@ docker restart es
 # 查看 日志
 docker logs -f elasticsearch
 ```
-
-![image-20201115230900504](assets/image-20201115230900504.png)
 
 日志中已经成功加载ext.dic配置文件
 

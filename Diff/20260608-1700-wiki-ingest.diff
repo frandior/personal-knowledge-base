@@ -1,0 +1,388 @@
+diff --git a/Wiki/Concepts.md b/Wiki/Concepts.md
+index e69de29..902cc67 100644
+--- a/Wiki/Concepts.md
++++ b/Wiki/Concepts.md
+@@ -0,0 +1,63 @@
++---
++title: 核心概念
++status: draft
++owners: 个人知识库
++source_count: 2
++last_reviewed: 2026-06-08
++sensitivity: internal
++---
++
++## 摘要
++Java 核心语言基础概念的汇总页面，涵盖内存模型、基本类型、集合框架、IO流、多线程、反射等核心知识。
++
++## 核心内容
++
++### JVM 内存分配
++| 空间 | 作用 |
++|------|------|
++| 栈 | 方法运行时使用的空间 |
++| 堆 | 存储对象或数组（new 创建） |
++| 元空间 | 存储 class 文件 |
++| 本地方法栈 | JVM 使用 |
++| 寄存器 | CPU 使用 |
++
++> 关键规则：传递基本类型时，形参改变不影响实参;传递引用类型时，形参改变影响实参（指向同一堆地址）。
++
++### 数据类型体系
++- 基本类型：byte → short → int → long → float → double（隐式转换从小到大）
++- 引用类型：数组、类、接口
++- 包装类：基本类型的对象封装，支持自动拆装箱
++
++### 常用 API
++- **String**：不可变字符序列，串池复用机制
++- **StringBuilder**：可变字符串，高性能拼接
++- **ArrayList**：动态数组实现，自动扩容
++- **HashMap**：数组+链表+红黑树，JDK8后链表超8且数组≥64转红黑树
++- **Stream**：函数式数据处理，filter/map/collect 三阶段操作
++
++### I/O 流体系
++```
++字节流：InputStream/OutputStream → FileInputStream/FileOutputStream → BufferedInputStream/BufferedOutputStream
++字符流：Reader/Writer → FileReader/FileWriter → BufferedReader/BufferedWriter
++```
++
++### 多线程
++- 创建方式：继承Thread、实现Runnable、实现Callable+FutureTask
++- 同步机制：synchronized、ReentrantLock
++- 线程池：ExecutorService，最大线程数 = CPU核心数
++
++### 反射
++- 核心类：Class、Constructor、Field、Method
++- 主要用途：动态创建对象、获取类信息、动态代理
++
++## 引用来源
++- [[../raw/Back-end/Java.md]]
++
++## 关联页面
++- [[spring]]
++- [[mybatis]]
++- [[database]]
++
++## 待补充/疑问
++- 反射的性能优化策略待补充
++- NIO 内容缺失，需要补充
+diff --git a/Wiki/Entities.md b/Wiki/Entities.md
+index e69de29..d546bbc 100644
+--- a/Wiki/Entities.md
++++ b/Wiki/Entities.md
+@@ -0,0 +1,55 @@
++---
++title: 实体定义与数据模型
++status: draft
++owners: 个人知识库
++source_count: 2
++last_reviewed: 2026-06-08
++sensitivity: internal
++---
++
++## 摘要
++Spring Boot 项目标准分层架构和实体类设计规范，涵盖包结构约定、MyBatis-Plus 字段映射、MyBatis 多表映射关系。
++
++## 核心内容
++
++### 标准包结构
++```
++com.hd
++├── controller/    # 请求处理层（REST API）
++├── service/       # 业务逻辑层（接口 + impl 实现）
++├── mapper/        # 数据访问层（MyBatis Mapper 接口）
++├── domain/        # 实体类（DO/DTO/VO）
++├── config/        # 配置类
++└── utils/         # 工具类
++```
++
++### MyBatis-Plus 字段映射注解
++| 注解 | 作用 | 示例 |
++|------|------|------|
++| `@TableName("tb_user")` | 表名映射 | 指定数据库表名 |
++| `@TableId(type = IdType.AUTO)` | 主键策略 | AUTO/ASSIGN_ID(雪花)/ASSIGN_UUID |
++| `@TableField("field_name")` | 字段名映射 | 指定数据库列名 |
++| `@TableField(exist = false)` | 非数据库字段 | 业务扩展字段 |
++| `@TableLogic(value="0",delval="1")` | 逻辑删除标记 | 0未删除/1已删除 |
++| `@Version` | 乐观锁版本号 | 更新时自动+1 |
++
++### MyBatis 多表映射关系
++| 关系 | XML 标签 | 注解 |
++|------|---------|------|
++| 一对一 | `<association>` | `@One` |
++| 一对多 | `<collection>` | `@Many` |
++| 多对多 | `<collection>` + 中间表 | `@Many` + 中间表查询 |
++
++> 示例：订单（Order）对应用户（User）是一对一，用户对应多个订单是一对多。
++
++## 引用来源
++- [[../raw/Back-end/Mybatis.md]]
++- [[../raw/Back-end/Springboot.md]]
++
++## 关联页面
++- [[mybatis]]
++- [[spring]]
++
++## 待补充/疑问
++- DTO/VO/DO 分层转换规范（MapStruct）
++- 通用字段设计（createTime/updateTime/createBy 等）
+diff --git a/Wiki/Index.md b/Wiki/Index.md
+index 139597f..0ef0f62 100644
+--- a/Wiki/Index.md
++++ b/Wiki/Index.md
+@@ -1,2 +1,45 @@
++---
++title: Wiki 页面索引
++status: ready
++owners: 个人知识库
++last_reviewed: 2026-06-08
++sensitivity: internal
++---
+ 
++## 按状态索引
+ 
++| 状态 | 页面 |
++|------|------|
++| `draft` | java-core, spring, mybatis, database, message-queue, docker, elasticsearch, architecture, testing, yudao, entities, practice, resource |
++| `ready` | overview, links, index |
++| `review` | 暂无 |
++
++## 按分类索引
++
++- **后端核心**：java-core, spring, mybatis, database, message-queue
++- **基础设施**：docker, elasticsearch
++- **架构设计**：architecture, testing
++- **框架专项**：yudao
++- **参考**：entities, practice, resource
++- **索引**：overview, links, index
++
++## 全部页面列表
++1. [[java-core]]
++2. [[spring]]
++3. [[mybatis]]
++4. [[database]]
++5. [[message-queue]]
++6. [[docker]]
++7. [[elasticsearch]]
++8. [[architecture]]
++9. [[testing]]
++10. [[yudao]]
++11. [[entities]]
++12. [[practice]]
++13. [[resource]]
++14. [[overview]]
++15. [[links]]
++16. [[index]]
++
++## 引用来源
++- 汇总自 Wiki 目录下全部页面
+diff --git a/Wiki/Overview.md b/Wiki/Overview.md
+index 139597f..ef048ce 100644
+--- a/Wiki/Overview.md
++++ b/Wiki/Overview.md
+@@ -1,2 +1,55 @@
++---
++title: Wiki 总览索引
++status: ready
++owners: 个人知识库
++last_reviewed: 2026-06-08
++sensitivity: internal
++---
+ 
++## 摘要
++本 Wiki 知识库的总览导航，按技术领域组织页面，便于快速定位和发现关联内容。
+ 
++## 页面索引
++
++### 🟢 后端核心
++| 页面 | 说明 |
++|------|------|
++| [[java-core]] | Java 语言基础：内存模型、集合、IO流、多线程、反射 |
++| [[spring]] | Spring 全家桶：IoC/AOP、Boot 自动装配、Cloud 微服务、缓存策略 |
++| [[mybatis]] | MyBatis & MyBatis-Plus：动态SQL、分页、代码生成、BaseMapperX |
++| [[database]] | MySQL：SQL四类语言、索引优化、InnoDB引擎、分库分表、主从复制 |
++| [[message-queue]] | RabbitMQ 五种工作模式与 Spring Boot 集成 |
++
++### 🟡 基础设施
++| 页面 | 说明 |
++|------|------|
++| [[docker]] | Docker 容器技术：命令、数据卷、Dockerfile、Compose、私有仓库 |
++| [[elasticsearch]] | ES 全文搜索：倒排索引、Mapping、IK分词器、Docker部署 |
++
++### 🔵 架构与设计
++| 页面 | 说明 |
++|------|------|
++| [[architecture]] | 架构设计：OAuth2、JWT、SSO 三种模式对比、微服务全景 |
++| [[testing]] | 测试体系：金字塔模型、Vitest、Playwright E2E |
++
++### 🟣 框架专项
++| 页面 | 说明 |
++|------|------|
++| [[yudao]] | Yudao Cloud 开发：BaseMapperX 增强、MapStruct、包扫描配置 |
++
++### 📋 参考
++| 页面 | 说明 |
++|------|------|
++| [[entities]] | 实体定义与数据模型：包结构、MyBatis-Plus 字段映射、多表关系 |
++| [[practice]] | 实践技巧：部署流程、配置优先级、SQL优化速查 |
++| [[resource]] | 资源与工具：IDEA插件、Maven坐标、运维命令 |
++
++## 引用来源
++- 所有 Wiki 页面均引用了 Raw/ 目录下的原始素材
++
++## 关联页面
++- [[links]]
++
++## 待补充/疑问
++- 前端技术（Vue3/TS/Vite 等）Wiki 页待创建
++- 项目管理、工具链页面待创建
+diff --git a/Wiki/Practice.md b/Wiki/Practice.md
+index 139597f..a84ad99 100644
+--- a/Wiki/Practice.md
++++ b/Wiki/Practice.md
+@@ -1,2 +1,54 @@
++---
++title: 实践技巧
++status: draft
++owners: 个人知识库
++source_count: 4
++last_reviewed: 2026-06-08
++sensitivity: internal
++---
+ 
++## 摘要
++开发实践中的经验技巧汇总，包含 Spring Boot 项目部署、IDEA 效率配置、常见陷阱与解决方案。
+ 
++## 核心内容
++
++### Spring Boot 部署流程
++1. Maven：`clean` → 跳过 test → `package`
++2. 找到 target 目录下的 jar 包
++3. 上传服务器：`nohup java -jar 包名 > server.log 2>&1 &`
++4. 查看进程：`ps -ef | grep "java -jar"`
++5. 停止服务：`kill -9 <pid>`
++
++### 配置属性优先级（从高到低）
++命令行参数 → jar 包外 `config/application.yaml` → jar 包外 `application.yaml` → jar 包内 `config/` → jar 包内根目录
++
++### 临时属性覆盖
++```shell
++java -jar springboot.jar --server.port=80
++```
++多属性空格分割，支持在 main 方法中通过 `args` 获取。
++
++### 数据库操作实践
++- **批量插入**：手动开启事务 + 批量 insert values，500-1000 条一批
++- **大数据分页优化**：使用覆盖索引+子查询代替直接 offset-limit，避免大量回表
++- **更新时锁升级陷阱**：UPDATE 语句必须走索引，否则行锁升级为表锁
++
++### Index 优化速查
++- 区分度测试：`select count(distinct col)/count(*) from table`；区分度越高索引效果越好
++- 联合索引排序：`create index idx on t(a asc, b desc)` 支持 `order by a asc, b desc`
++- EXPLAIN 关键字段：`type` 看扫描方式，`extra` 看是否 `Using filesort`/`Using temporary`
++
++## 引用来源
++- [[../raw/Back-end/Springboot.md]]
++- [[../raw/Back-end/SQL.md]]
++- [[../raw/Back-end/Mybatis.md]]
++- [[../raw/Back-end/Yudao Cloud.md]]
++
++## 关联页面
++- [[spring]]
++- [[database]]
++- [[mybatis]]
++
++## 待补充/疑问
++- CI/CD 完整流水线配置
++- 线上故障排查脚本集合
+diff --git a/Wiki/Resource.md b/Wiki/Resource.md
+index 139597f..e4bfcb8 100644
+--- a/Wiki/Resource.md
++++ b/Wiki/Resource.md
+@@ -1,2 +1,69 @@
++---
++title: 资源与工具参考
++status: draft
++owners: 个人知识库
++source_count: 2
++last_reviewed: 2026-06-08
++sensitivity: internal
++---
+ 
++## 摘要
++开发工具链和环境配置速查，包含 IDEA 插件、MySQL 运维命令、Maven 坐标速查。
+ 
++## 核心内容
++
++### IDEA 插件
++| 插件 | 用途 |
++|------|------|
++| MybatisX | Mapper 与 XML 跳转映射 |
++| Lombok | Getter/Setter 自动生成 |
++
++### MySQL 运维命令速查
++```shell
++# 启动与状态
++systemctl start mysqld
++systemctl status mysqld
++systemctl enable mysqld  # 开机自启
++
++# 获取初始密码
++grep "password" /var/log/mysqld.log
++
++# 远程连接
++mysql -h 域名 -P 3306 -u root -p
++
++# 备份
++mysqldump -u用户名 -p密码 库名 > backup.sql
++
++# 导入
++source backup.sql
++
++# 查看二进制日志
++mysqlbinlog -v binlog.000001
++```
++
++### Maven 关键依赖坐标
++| 功能 | 坐标 |
++|------|------|
++| MyBatis-Plus | `com.baomidou:mybatis-plus-boot-starter:3.4.3.4` |
++| Druid 连接池 | `com.alibaba:druid:1.2.6` |
++| AMQP（RabbitMQ） | `org.springframework.boot:spring-boot-starter-amqp` |
++| Redis | `org.springframework.boot:spring-boot-starter-data-redis` |
++| Spring Cache | `org.springframework.boot:spring-boot-starter-cache` |
++| Jackson JSON | `com.fasterxml.jackson.core:jackson-databind:2.9.0` |
++
++### Docker 镜像快速部署
++- **Elasticsearch 7.17.2**：9200(HTTP) / 9300(集群)
++- **Kibana 7.17.2**：5601
++- **私有仓库**：`registry:2`（5000）+ `joxit/docker-registry-ui`（8080）
++
++## 引用来源
++- [[../raw/Back-end/Docker.md]]
++- [[../raw/Back-end/SQL.md]]
++
++## 关联页面
++- [[docker]]
++- [[database]]
++
++## 待补充/疑问
++- CI 工具链（Jenkins/GitLab CI）
++- 监控工具链（Prometheus/Grafana）
+diff --git a/Wiki/Template.md b/Wiki/Template.md
+index 89f0a3a..9d918a2 100644
+--- a/Wiki/Template.md
++++ b/Wiki/Template.md
+@@ -1,10 +1,9 @@
+ ---
+ title: 【页面主题】
+-status: draft/ready/review  # 状态标记，方便审核
+-owners: 【负责人】
++status: draft/ready/review
+ source_count: 【引用原始素材数量】
+ last_reviewed: 【最后审核日期】
+-sensitivity: internal/public  # 敏感级别
++sensitivity: internal/public
+ ---
+ 
+ ## 摘要

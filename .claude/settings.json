@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git -C \"E:\\\\工作笔记\" status -- Wiki/)",
+      "Bash(git -C \"E:\\\\工作笔记\" diff -- Wiki/)",
+      "Bash(git -C \"E:\\\\工作笔记\" status)"
+    ]
+  }
+}

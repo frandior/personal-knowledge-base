@@ -1,10 +1,9 @@
 ---
 title: 【页面主题】
-status: draft/ready/review  # 状态标记，方便审核
-owners: 【负责人】
+status: draft/ready/review
 source_count: 【引用原始素材数量】
 last_reviewed: 【最后审核日期】
-sensitivity: internal/public  # 敏感级别
+sensitivity: internal/public
 ---
 
 ## 摘要
