@@ -5,6 +5,9 @@ owners: 个人知识库
 source_count: 1
 last_reviewed: 2026-06-08
 sensitivity: internal
+tags:
+  - frontend
+  - testing
 ---
 
 ## 摘要
@@ -53,7 +56,9 @@ test('User can login', async ({ page }) => {
 - [[../raw/Back-end/Unit Tests.md]]
 
 ## 关联页面
-暂无
+- [[spring]]（Spring Boot 测试集成）
+- [[practice]]（部署流程中需验证测试）
+- [[architecture]]（测试在架构设计中的位置）
 
 ## 待补充/疑问
 - 后端 Java 测试框架 JUnit5 + Mockito

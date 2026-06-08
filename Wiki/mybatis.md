@@ -5,6 +5,9 @@ owners: 个人知识库
 source_count: 2
 last_reviewed: 2026-06-08
 sensitivity: internal
+tags:
+  - backend
+  - orm
 ---
 
 ## 摘要
@@ -35,11 +38,8 @@ MyBatis 是半自动 ORM 框架，MyBatis-Plus（MP）在其基础上增强，�
 - **乐观锁**：`@Version` 注解，UPDATE 时自动 CAS 校验
 
 ### Yudao Cloud 扩展：BaseMapperX
-`BaseMapperX` = MyBatis-Plus `BaseMapper` + `MPJBaseMapper`（连表 Join）+ 项目自定义增强
-- `selectJoinPage()`：连表查询 + 分页
-- `selectOneForUpdate()`：行锁查询
-- `insertBatch()`：批量插入（SQL Server 自动降级）
-- 空集合保护：values 为空时返回空列表，不查数据库
+
+Yudao Cloud 在 MyBatis-Plus `BaseMapper` 基础上做了企业级增强，核心能力包括连表分页、行锁查询、批量操作和空值保护。详细说明见 [[yudao]]。
 
 ## 引用来源
 - [[../raw/Back-end/Mybatis.md]]
@@ -48,6 +48,7 @@ MyBatis 是半自动 ORM 框架，MyBatis-Plus（MP）在其基础上增强，�
 ## 关联页面
 - [[spring]]
 - [[database]]
+- [[yudao]]
 
 ## 待补充/疑问
 - MyBatis 插件机制（PageHelper 等）可独立成页

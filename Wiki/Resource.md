@@ -5,6 +5,9 @@ owners: 个人知识库
 source_count: 2
 last_reviewed: 2026-06-08
 sensitivity: internal
+tags:
+  - backend
+  - tools
 ---
 
 ## 摘要
@@ -42,14 +45,14 @@ mysqlbinlog -v binlog.000001
 ```
 
 ### Maven 关键依赖坐标
-| 功能 | 坐标 |
-|------|------|
-| MyBatis-Plus | `com.baomidou:mybatis-plus-boot-starter:3.4.3.4` |
-| Druid 连接池 | `com.alibaba:druid:1.2.6` |
-| AMQP（RabbitMQ） | `org.springframework.boot:spring-boot-starter-amqp` |
-| Redis | `org.springframework.boot:spring-boot-starter-data-redis` |
-| Spring Cache | `org.springframework.boot:spring-boot-starter-cache` |
-| Jackson JSON | `com.fasterxml.jackson.core:jackson-databind:2.9.0` |
+| 功能             | 坐标                                                        |
+| -------------- | --------------------------------------------------------- |
+| MyBatis-Plus   | `com.baomidou:mybatis-plus-boot-starter:3.4.3.4`          |
+| Druid 连接池      | `com.alibaba:druid:1.2.6`                                 |
+| AMQP（RabbitMQ） | `org.springframework.boot:spring-boot-starter-amqp`       |
+| Redis          | `org.springframework.boot:spring-boot-starter-data-redis` |
+| Spring Cache   | `org.springframework.boot:spring-boot-starter-cache`      |
+| Jackson JSON   | `com.fasterxml.jackson.core:jackson-databind:2.9.0`       |
 
 ### Docker 镜像快速部署
 - **Elasticsearch 7.17.2**：9200(HTTP) / 9300(集群)

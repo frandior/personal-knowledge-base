@@ -5,6 +5,9 @@ owners: 个人知识库
 source_count: 4
 last_reviewed: 2026-06-08
 sensitivity: internal
+tags:
+  - backend
+  - devops
 ---
 
 ## 摘要
@@ -48,6 +51,7 @@ java -jar springboot.jar --server.port=80
 - [[spring]]
 - [[database]]
 - [[mybatis]]
+- [[testing]]
 
 ## 待补充/疑问
 - CI/CD 完整流水线配置

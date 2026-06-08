@@ -2,9 +2,12 @@
 title: 架构设计与认证
 status: draft
 owners: 个人知识库
-source_count: 1
+source_count: 2
 last_reviewed: 2026-06-08
 sensitivity: internal
+tags:
+  - backend
+  - architecture
 ---
 
 ## 摘要
@@ -49,5 +52,5 @@ CI/CD：Jenkins → Docker → Kubernetes / Rancher
 - [[docker]]
 
 ## 待补充/疑问
-- Spring Security 具体配置实现
+- Spring Security 具体配置实现 → 详见 [[spring]]
 - Keycloak 等开源认证中心方案

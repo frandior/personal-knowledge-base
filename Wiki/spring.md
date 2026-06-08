@@ -5,6 +5,9 @@ owners: 个人知识库
 source_count: 3
 last_reviewed: 2026-06-08
 sensitivity: internal
+tags:
+  - backend
+  - spring
 ---
 
 ## 摘要
@@ -48,6 +51,7 @@ Spring 全家桶的核心知识汇总，包含 Spring Framework、Spring Boot �
 - [[java-core]]
 - [[database]]
 - [[message-queue]]
+- [[testing]]
 
 ## 待补充/疑问
 - Spring Security 认证授权待补充

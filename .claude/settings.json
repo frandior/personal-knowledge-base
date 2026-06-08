@@ -3,7 +3,8 @@
     "allow": [
       "Bash(git -C \"E:\\\\工作笔记\" status -- Wiki/)",
       "Bash(git -C \"E:\\\\工作笔记\" diff -- Wiki/)",
-      "Bash(git -C \"E:\\\\工作笔记\" status)"
+      "Bash(git -C \"E:\\\\工作笔记\" status)",
+      "Bash(cd \"E:\\\\工作笔记\" && echo \"=== Raw/Back-end 文件 ===\" && ls \"Raw/Back-end/\" 2>/dev/null && echo \"=== 检查 Concepts 文件 ===\" && ls \"Wiki/\" | grep -i -E \"java|concept\" && echo \"=== 所有 Wiki 内容页文件名 ===\" && ls \"Wiki/\" | grep -v -E \"Index|Overview|Links|Template|log\" | sort)"
     ]
   }
 }

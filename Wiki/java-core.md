@@ -1,10 +1,12 @@
 ---
 title: 核心概念
 status: draft
-owners: 个人知识库
-source_count: 2
+source_count: 1
 last_reviewed: 2026-06-08
 sensitivity: internal
+tags:
+  - backend
+  - java
 ---
 
 ## 摘要
