@@ -1,6 +1,6 @@
 ---
 title: 数据库与 SQL
-status: draft
+status: ready
 owners: 个人知识库
 source_count: 1
 last_reviewed: 2026-06-08

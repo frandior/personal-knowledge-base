@@ -1,6 +1,6 @@
 ---
 title: 核心概念
-status: draft
+status: ready
 source_count: 1
 last_reviewed: 2026-06-08
 sensitivity: internal

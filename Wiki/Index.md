@@ -52,13 +52,14 @@ Wiki 知识库的统一导航页面。整合分类索引、状态概览、页面
 |------|------|
 | [[Index]] | 本页 — 统一导航索引 |
 | [[log]] | 操作日志 — 追加式时间线记录 |
+| [[../Raw/Index]] | Raw 素材索引 — 全部素材摄入状态与优先级 |
 
 ## 状态概览
 
 | 状态 | 页面 | 数量 |
 |------|------|------|
-| `draft` | java-core, spring, mybatis, database, message-queue, docker, elasticsearch, architecture, testing, yudao, entities, practice, resource | 13 |
-| `ready` | Index, log | 2 |
+| `draft` | 暂无 | 0 |
+| `ready` | java-core, spring, mybatis, database, message-queue, docker, elasticsearch, architecture, testing, yudao, entities, practice, resource, Index, log | 15 |
 | `review` | 暂无 | 0 |
 | `废弃` | Concepts, Overview, Links | 3 |
 
@@ -79,7 +80,8 @@ Wiki 知识库的统一导航页面。整合分类索引、状态概览、页面
 13. [[resource]]
 14. [[Index]]
 15. [[log]]
-16. [[Concepts]] ⚠️ 废弃 → 已重命名为 [[java-core]]
+16. [[../Raw/Index]]
+17. [[Concepts]] ⚠️ 废弃 → 已重命名为 [[java-core]]
 
 ## 关联矩阵
 
@@ -115,11 +117,13 @@ SORT status ASC, last_reviewed DESC
 ## 引用来源
 - 汇总自 Wiki 目录下全部内容页面
 - 废弃页面 `Overview`、`Links` 内容已合并到本页
+- Raw 素材索引：[[../Raw/Index]]
 
 ## 关联页面
 - [[log]]
+- [[../Raw/Index]]
 
 ## 待补充/疑问
-- 前端技术（Vue3/TS/Vite 等）Wiki 页待创建
-- 项目管理、工具链页面待创建
-- `Overview.md`、`Links.md`、`Concepts.md` 已标记废弃，内容已迁移
+- 前端技术（Vue3/TS/Vite 等）Wiki 页待创建（详见 [[../Raw/Index]] 摄入优先级）
+- 项目管理、工具链页面待创建（详见 [[../Raw/Index]]）
+- 基础理论（网络/算法/OOP）Wiki 页待创建

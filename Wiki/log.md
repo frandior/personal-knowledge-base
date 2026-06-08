@@ -59,6 +59,16 @@ grep "^## \[" log.md | tail -5
   - `ref-002`：java-core.md `source_count: 2` → `1`
 - **涉及文件**：java-core.md（新建）, Concepts.md（废弃）, architecture.md, Index.md
 
+## [2026-06-08] optimize | Agent 使用体验优化（5 项改进）
+- **触发**：用户反馈"当前这套个人知识库如何给 Agent 使用"
+- **优化内容**：
+  1. **Prompt 模板增强**：Ingest/Query/Lint 三个文件均新增「Agent 执行契约」章节，明确输入/输出/副作用/成功标准
+  2. **CLAUDE.md 自动路由**：新增「Agent 自动路由」章节，定义 4 种匹配模式（摄入/查询/校验/会话启动）和内部导航路径
+  3. **Raw/Index.md**：新建 Raw 素材索引，标注 40 个文件的摄入状态（13 已摄入 / 27 未摄入）和三级优先级
+  4. **Wiki status 批量升级**：13 个内容页 status 从 `draft` → `ready`（全部 lint 问题已修复）
+  5. **Index & log 同步**：更新 Index.md 状态概览、页面列表、引用来源；更新 log.md 时间线
+- **涉及文件**：Prompt/Ingest.md, Prompt/Query.md, Prompt/Lint.md, CLAUDE.md, Raw/Index.md（新建）, Wiki/Index.md, Wiki/log.md, 全部 13 个 Wiki 内容页（status 更新）
+
 ## [2026-06-08] fix | 修复 Lint 发现的全部中低优问题
 - **触发**：[[../Report/20260608-lint-report.md]] 修复建议
 - **修复内容**：

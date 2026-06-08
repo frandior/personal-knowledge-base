@@ -1,6 +1,6 @@
 ---
 title: 资源与工具参考
-status: draft
+status: ready
 owners: 个人知识库
 source_count: 2
 last_reviewed: 2026-06-08

@@ -69,6 +69,49 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - 生成校验报告到 `Report/` 目录
 - 每次 lint 操作后追记 `Wiki/log.md`
 
+## Agent 自动路由（工作流选择）
+
+Agent 在收到用户消息后，按以下规则自动匹配并加载对应工作流：
+
+| 匹配模式 | 触发词/条件 | 加载工作流 | 详细流程 |
+|---------|------------|-----------|---------|
+| **摄入模式** | 以「摄入」「Ingest」开头，或要求处理 Raw/ 文件 | `Prompt/Ingest.md` | Raw → Wiki + Diff + Index → log |
+| **查询模式** | 以 `？` `?` 结尾，或含「怎么」「什么是」「如何」「对比」「解释」 | `Prompt/Query.md` | Index → Wiki → 回答 → 判断沉淀 |
+| **校验模式** | 含「校验」「Lint」「质量检查」 | `Prompt/Lint.md` | 全量 Wiki 审计 → Report → log |
+| **会话启动** | 新会话开始（无特定指令） | 读取 `Wiki/log.md` 最近 5 条 + `Wiki/Index.md` 了解当前状态 | 被动等待用户指令 |
+
+### Agent 导航路径（内部执行顺序）
+
+```
+用户消息
+  │
+  ├─ 1. 匹配自动路由规则 → 确定工作流
+  │
+  ├─ 2. 读取对应的 Prompt/ 模板（获取执行细则）
+  │
+  ├─ 3. 读取 Wiki/Index.md（定位相关页面）
+  │     ├─ Wiki 有匹配 → 读 Wiki 页面全文
+  │     └─ Wiki 无匹配 → 回退搜索 Raw/  + Raw/Index.md
+  │
+  ├─ 4. 执行工作流核心逻辑
+  │     ├─ Ingest: 读取素材 → 提炼 → 写 Wiki → 生成 Diff
+  │     ├─ Query: 定位页面 → 引用回答 → 判断沉淀
+  │     └─ Lint: 审计 5 维度 → 生成 Report → 前瞻建议
+  │
+  └─ 5. 收尾（所有工作流通用）
+        ├─ 更新 Wiki/Index.md（如有 Wiki 变更）
+        └─ 追记 Wiki/log.md
+```
+
+### 路由示例
+
+| 用户输入 | Agent 判断 | 执行动作 |
+|---------|-----------|---------|
+| "摄入 Back-end 下新文件" | 匹配「摄入模式」 | 读 Ingest.md → 找 Raw 新文件 → 更新 Wiki |
+| "Nacos 和 Consul 有什么区别？" | 匹配「查询模式」 | 读 Index → 读 spring.md → 引用回答 |
+| "检查一下 Wiki 有没有死链" | 匹配「校验模式」 | 读 Lint.md → 全量检查 → 生成 Report |
+| "帮我看看最近做了什么" | 无直接匹配 → 默认行为 | 读 log.md 最近条目 + Index.md 状态概览 |
+
 ## Wiki 页面规范
 
 ### YAML Frontmatter
