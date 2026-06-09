@@ -70,7 +70,7 @@ Raw/ 目录下全部原始素材的索引。标注每个文件的摄入状态（
 | [[MacOS]] | macOS 开发环境配置与技巧 | ❌ 未摄入 | 建议新建 `macos` |
 | [[Claude Code]] | Claude Code CLI 使用指南 | ❌ 未摄入 | 建议新建 `claude-code` |
 | [[Nexus]] | Nexus 私有仓库搭建与使用 | ❌ 未摄入 | 建议补充 [[resource]] |
-| [[运维工具]] | 运维工具链：监控/日志/部署 | ❌ 未摄入 | 建议新建 `devops-tools` |
+| [[运维工具]] | 运维工具链：Nginx/PM2/防火墙/Crontab/Vim/文件操作 | ✅ 已摄入 | [[../Wiki/ops/_moc]] |
 | [[Zettelkasten （原子笔记法）]] | Zettelkasten 笔记方法论 | ❌ 未摄入 | 建议补充 [[resource]] |
 
 ### 🟠 Project Management（项目管理）
@@ -87,9 +87,9 @@ Raw/ 目录下全部原始素材的索引。标注每个文件的摄入状态（
 | Back-end | 13 | 12 | 1 |
 | Front-end | 15 | 1 | 14 |
 | Base | 4 | 0 | 4 |
-| Utils | 6 | 0 | 6 |
+| Utils | 6 | 1 | 5 |
 | Project Management | 2 | 0 | 2 |
-| **合计** | **40** | **13** | **27** |
+| **合计** | **40** | **14** | **26** |
 
 > 注：统计数据不含本 Index.md。Tests.md 已从 Back-end 移入 Front-end。
 

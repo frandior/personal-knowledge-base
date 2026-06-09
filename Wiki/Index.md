@@ -48,6 +48,13 @@ Wiki 知识库的统一导航页面。整合分类索引、状态概览、页面
 | MyBatis, MyBatis-Plus, BaseMapper, 动态 SQL | [[mybatis/_moc]] | MyBatis |
 | 测试, 单元测试, E2E, Vitest, Playwright, 测试金字塔 | [[testing/_moc]] | 测试 |
 | Yudao, 若依, BaseMapperX, MapStruct, 代码生成 | [[yudao/_moc]] | Yudao |
+| Nginx, nginx 命令, systemd, 开机自启 | [[ops/nginx-basics]] | 运维 |
+| PM2, pm2 命令, Node.js 进程管理 | [[ops/pm2-basics]] | 运维 |
+| iptables, firewall-cmd, 防火墙, netstat | [[ops/firewall-basics]] | 运维 |
+| Crontab, 定时任务, cron, 计划任务 | [[ops/crontab-basics]] | 运维 |
+| vim, vi, 编辑器, vim 命令 | [[ops/vim-basics]] | 运维 |
+| Linux 文件操作, mkdir, tar, rsync, tail | [[ops/file-operations]] | 运维 |
+| nohup, 后台进程, shell 脚本, shebang | [[ops/process-management]] | 运维 |
 
 ## 领域入口（MOC 导航）
 - [[java/_moc|Java 领域]]
@@ -60,6 +67,7 @@ Wiki 知识库的统一导航页面。整合分类索引、状态概览、页面
 - [[mybatis/_moc|MyBatis 领域]]
 - [[testing/_moc|测试领域]]
 - [[yudao/_moc|Yudao 领域]]
+- [[ops/_moc|运维工具领域]]
 
 ## 页面清单
 

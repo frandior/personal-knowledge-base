@@ -209,6 +209,22 @@ grep "^## \[" log.md | tail -5
   - **Index.md 新增 Mermaid 流程图**：展示三层查询路径（关键词→MOC→原子笔记→回退 Raw）
 - **涉及文件**：Index.md, log.md, 4 message-queue, 4 mybatis, spring-cache, dockerfile, docker/_moc, testing/_moc, elasticsearch/_moc, architecture/sso-comparison, yudao/_moc, yudao-basemapperx, yudao-module, yudao-security
 
+## [2026-06-09] ingest | Raw/Utils/运维工具 → ops/ 领域
+
+- **来源**：[[../raw/Utils/运维工具.md]] — Nginx/PM2/防火墙/Crontab/Vim/文件操作/后台进程/压缩同步
+- **新建领域**：`Wiki/ops/` — 运维工具领域（8 原子笔记 + 1 MOC）
+- **新建页面**：
+  - [[ops/_moc]] — 领域入口
+  - [[ops/nginx-basics]] — Nginx 管理命令 + systemd 自启
+  - [[ops/pm2-basics]] — PM2 进程管理
+  - [[ops/firewall-basics]] — iptables/firewall-cmd/Windows 端口管理
+  - [[ops/crontab-basics]] — Crontab 定时任务
+  - [[ops/vim-basics]] — vi/vim 编辑器基础
+  - [[ops/file-operations]] — Linux 文件操作/tar/rsync
+  - [[ops/process-management]] — 后台进程/nohup/sh 脚本
+- **同步更新**：Index.md（7 条关键词映射 + MOC 导航）、Raw/Index.md（摄入状态 + 统计）
+- **Raw/Index 统计**：Utils 6→1 已摄入，合计 14/40 已摄入
+
 ## 引用来源
 - 本文档为项目元信息，不引用外部 Raw 素材
 
