@@ -12,7 +12,11 @@
       "Read(//e//**)",
       "Bash(cd \"E:\\\\工作笔记\" && git status -- Raw/ 2>nul | head -50)",
       "Bash(cd \"E:\\\\工作笔记\" && git diff -- Wiki/java-core.md > \"Diff/$\\(date +%Y%m%d-%H%M\\)-wiki-ingest-java-threadpool.diff\")",
-      "Bash(sed -n '48p' \"E:\\\\工作笔记\\\\Wiki\\\\log.md\" | cat -A)"
+      "Bash(sed -n '48p' \"E:\\\\工作笔记\\\\Wiki\\\\log.md\" | cat -A)",
+      "Bash(bash \"C:\\\\Users\\\\Administrator\\\\.claude\\\\skills\\\\brainstorming\\\\scripts\\\\start-server.sh\" --project-dir \"E:\\\\工作笔记\")",
+      "Read(C:\\\\Users\\\\ADMINI~1\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\E------\\\\2164b761-88e6-4b5d-b992-ce36376729e8\\\\tasks\\\\b5wd33eu8.output)",
+      "Bash(bash \"C:\\\\Users\\\\Administrator\\\\.claude\\\\skills\\\\brainstorming\\\\scripts\\\\stop-server.sh\" \"E:\\\\工作笔记\\\\.superpowers\\\\brainstorm\\\\269-1780967979\")",
+      "Bash(for f in \"E:/工作笔记/Wiki/java-core.md\" \"E:/工作笔记/Wiki/spring.md\" \"E:/工作笔记/Wiki/database.md\" \"E:/工作笔记/Wiki/architecture.md\" \"E:/工作笔记/Wiki/docker.md\" \"E:/工作笔记/Wiki/elasticsearch.md\" \"E:/工作笔记/Wiki/message-queue.md\" \"E:/工作笔记/Wiki/mybatis.md\" \"E:/工作笔记/Wiki/testing.md\" \"E:/工作笔记/Wiki/yudao.md\" \"E:/工作笔记/Wiki/entities.md\"; do if [ -f \"$f\" ]; then echo \"仍存在: $f\"; else echo \"已删除: $f\"; fi; done)"
     ]
   }
 }

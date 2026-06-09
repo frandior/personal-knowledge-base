@@ -139,6 +139,76 @@ grep "^## \[" log.md | tail -5
   - `Raw/Index.md` 注释和前端文件计数同步更新
 - **涉及文件**：testing.md, Raw/Index.md
 
+## [2026-06-09] ingest | Zettelkasten 改造 Phase 1 — Java 领域试点
+- **操作**：java-core.md → 8 原子笔记 + 1 MOC
+- **新建**：_template.md, java/_moc.md, java/jvm-memory.md, java/java-data-types.md, java/java-collections.md, java/java-stream.md, java/java-io.md, java/java-thread.md, java/thread-pool.md, java/java-reflection.md
+- **废弃**：java-core.md → `status: 废弃`
+- **修改**：Index.md → 追加关键词映射表
+- **影响范围**：Wiki/Java 领域
+- **关联 diff**：Diff/20260609-zk-Phase1.md
+
+## [2026-06-09] ingest | Zettelkasten 改造 Phase 2 — 全领域推广
+
+- **操作**：全部旧页面完成原子笔记化拆分
+- **新建**：~45 原子笔记 + 9 MOC（Spring/Database/Architecture/Docker/ES/MQ/MyBatis/Testing/Yudao）
+- **废弃**：spring.md, database.md, architecture.md, docker.md, elasticsearch.md, message-queue.md, mybatis.md, testing.md, yudao.md, entities.md → `status: 废弃`
+- **修改**：Index.md → 全量关键词映射表 + MOC 导航
+- **影响范围**：Wiki/ 全部领域
+
+## [2026-06-09] optimize | Zettelkasten 改造 Phase 3 — 工作流适配
+
+- **操作**：更新全部 Prompt 模板 + CLAUDE.md
+- **修改**：Prompt/Query.md → 新查询决策树（Index 关键词匹配 → 精确命中原子笔记）
+- **修改**：Prompt/Ingest.md → 加入 MOC + Index 同步步骤
+- **修改**：Prompt/Lint.md → 新增 4 项 ZK 专项检查（moc-completeness/link-density/orphan-check/alias-sync），移除 2 项旧检查
+- **修改**：CLAUDE.md → 更新目录结构 + 模板说明 + frontmatter 规范
+- **影响范围**：Prompt/、CLAUDE.md
+
+## [2026-06-09] lint | Zettelkasten 改造 Phase 4 — 收尾验证
+
+- **操作**：全量 Lint 检查 + Query 盲测 + alias-sync 修复
+- **检查结果**：49/49 MOC 完整性通过，51/51 链接密度 ≥ 2 通过，51/51 无孤立笔记
+- **修复**：3 个 alias-sync 问题（thread-pool/innodb-mvcc/spring-cache）+ spring-ioc 旧模板修复
+- **Query 盲测**：5/5 通过（线程池参数/IoC+DI/MVCC 隔离/HashMap 红黑树/OAuth2+JWT 对比）
+- **报告**：[[../Report/20260609-zk-lint.md]]
+- **最终统计**：~53 原子笔记 + 10 MOC，4 个工作流文件已更新
+
+## [2026-06-09] cleanup | 删除已废弃的旧页面
+
+- **操作**：移除已标记 `status: 废弃` 且无入链的 11 个旧主题页
+- **删除**：java-core.md, spring.md, database.md, architecture.md, docker.md, elasticsearch.md, message-queue.md, mybatis.md, testing.md, yudao.md, entities.md
+- **清理**：Index.md → 移除分类索引/关联矩阵/全部页面列表中对应引用
+- **影响范围**：Wiki/ 根目录
+
+## [2026-06-09] cleanup | 合并/删除 practice.md + resource.md + Template.md
+
+- **删除**：Wiki/Template.md（已由 _template.md 取代）
+- **合并**：practice.md 内容 → [[spring/spring-boot-autoconfig]]（配置优先级）+ [[database/mysql-index-optimize]]（SQL 优化实践）
+- **新建**：[[database/mysql-ops]] → 吸收 resource.md 中的 MySQL 运维命令
+- **增强**：[[docker/dockerfile]] → 吸收 Docker 镜像快速部署参考
+- **删除**：practice.md, resource.md（内容已迁移完毕）
+- **清理**：Index.md → 移除对应条目
+
+## [2026-06-09] optimize | 全量语法校验 + Wikilink 断裂修复
+
+- **触发**：执行 `Prompt/Lint.md` 校验流程 + 用户要求检查语法并优化排版
+- **检查范围**：全部 ~53 原子笔记 + 10 MOC + Index + log
+- **修复内容**：
+  - **领域前缀修复**（全部 domain wikilink 补全目录前缀）：
+    - `message-queue/` 4 文件：`[[rabbitmq-xxx]]` → `[[message-queue/rabbitmq-xxx]]`
+    - `mybatis/` 4 文件：`[[mybatis-xxx]]` → `[[mybatis/mybatis-xxx]]`
+    - `spring/spring-cache.md`：2 条 wikilink 补 `spring/` 前缀
+    - `docker/dockerfile.md`：`[[docker/volume]]` → `[[docker/docker-volume]]`
+  - **跨域链接修复**（原指向已删除根级页面 → 重定向到 MOC）：
+    - `[[spring]]` → `[[spring/_moc]]`（testing/_moc、elasticsearch/_moc、architecture/sso-comparison、yudao/_moc、yudao-module、yudao-security）
+    - `[[mybatis]]` → `[[mybatis/_moc]]`（yudao/_moc、yudao-basemapperx）
+    - `[[../spring]]`、`[[../database]]`、`[[../yudao]]` 路径引用 → MOC 链接
+    - 删除已失效的 `[[practice]]`（testing/_moc）和 `[[resource]]`（docker/_moc）
+  - **spring-cache.md 排版修复**：移除冗余「摘要」章节、"关联页面"→"关联笔记"
+  - **Dataview 查询修复**（Index.md）：`source_count/last_reviewed` → `file.tags`（原字段已从原子笔记中移除）
+  - **Index.md 新增 Mermaid 流程图**：展示三层查询路径（关键词→MOC→原子笔记→回退 Raw）
+- **涉及文件**：Index.md, log.md, 4 message-queue, 4 mybatis, spring-cache, dockerfile, docker/_moc, testing/_moc, elasticsearch/_moc, architecture/sso-comparison, yudao/_moc, yudao-basemapperx, yudao-module, yudao-security
+
 ## 引用来源
 - 本文档为项目元信息，不引用外部 Raw 素材
 

@@ -21,15 +21,43 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 │   ├── Utils/         # 工具链（Git/MacOS/Claude Code 等）
 │   └── Project Management/  # 项目管理（PRD/方法论）
 ├── Wiki/              # 【可写】LLM 维护的知识页面
-│   ├── Template.md    # Wiki 页面模板（含 YAML frontmatter 规范）
-│   ├── Index.md       # 统一导航索引（分类+状态+关联矩阵+Dataview 查询）
-│   ├── log.md         # 追加式操作日志（ingest/query/lint 时间线）
-│   ├── Overview.md    # ⚠️ 已废弃 — 内容合并到 Index.md
-│   ├── Links.md       # ⚠️ 已废弃 — 内容合并到 Index.md
-│   ├── Concepts.md    # 核心概念
-│   ├── Entities.md    # 实体定义
-│   ├── Practice.md    # 实践记录
-│   └── Resource.md    # 资源汇总
+│   ├── _template.md           # 原子笔记模板（aliases + 精简 frontmatter）
+│   ├── Index.md               # 关键词映射表 + MOC 导航
+│   ├── log.md                 # 操作日志
+│   │
+│   ├── java/                  # Java 领域
+│   │   ├── _moc.md            # MOC 枢纽
+│   │   ├── jvm-memory.md      # 原子笔记
+│   │   └── ...
+│   ├── spring/                # Spring 领域
+│   │   ├── _moc.md
+│   │   └── ...
+│   ├── database/              # 数据库领域
+│   │   ├── _moc.md
+│   │   └── ...
+│   ├── architecture/          # 架构领域
+│   │   ├── _moc.md
+│   │   └── ...
+│   ├── docker/                # Docker 领域
+│   │   ├── _moc.md
+│   │   └── ...
+│   ├── elasticsearch/         # ES 领域
+│   │   ├── _moc.md
+│   │   └── ...
+│   ├── message-queue/         # MQ 领域
+│   │   ├── _moc.md
+│   │   └── ...
+│   ├── mybatis/               # MyBatis 领域
+│   │   ├── _moc.md
+│   │   └── ...
+│   ├── testing/               # 测试领域
+│   │   ├── _moc.md
+│   │   └── ...
+│   ├── yudao/                 # Yudao 领域
+│   │   ├── _moc.md
+│   │   └── ...
+│   ├── practice/              # 实践技巧汇总（单页）
+│   └── resource/              # 资源工具汇总（单页）
 ├── Prompt/            # LLM 工作流提示词模板
 │   ├── Ingest.md      # 摄入流程：Raw → Wiki
 │   ├── Query.md       # 查询流程：Wiki → 回答 → 沉淀回 Wiki
@@ -117,24 +145,25 @@ Agent 在收到用户消息后，按以下规则自动匹配并加载对应工�
 ### YAML Frontmatter
 ```yaml
 ---
-title: 【页面主题】
-status: draft/ready/review    # 状态标记
-source_count: 【引用素材数量】
-last_reviewed: 【最后审核日期，格式 YYYY-MM-DD】
-sensitivity: internal/public  # 敏感级别
-tags:                         # Dataview 查询用
-  - 【技术领域，如 backend】
-  - 【子分类，如 java】
+title: 概念名称
+aliases:            # 必填：关键词别名，提升 LLM 匹配精度
+  - 同义词
+  - 英文名
+  - 相关术语
+status: draft       # draft | ready | review
+source: [[../raw/xxx/xxx.md#章节]]  # 只保留主要来源
+tags:
+  - domain/领域名
+  - concept/概念分类
 ---
 ```
 
 ### 页面结构
 | 区块 | 说明 |
 |------|------|
-| 摘要 | 1-2 句概括核心内容，方便快速识别关联 |
-| 核心内容 | 结构化撰写，二级/三级标题拆分，避免大段文字 |
-| 引用来源 | 列出所有引用路径，`../raw/xxx/xxx.md` |
-| 关联页面 | Obsidian 链接格式 `[[页面名称]]` |
+| 核心内容 | 15-30 行，聚焦单一概念，密集链接到其他原子笔记 |
+| 引用来源 | 列出主要引用路径，`../raw/xxx/xxx.md` |
+| 关联笔记 | Obsidian 链接格式，每条附带 1 句说明 |
 | 待补充/疑问 | 不确定点、需人类补充的内容 |
 
 ### 引用格式
