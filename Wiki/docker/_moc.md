@@ -6,8 +6,8 @@ aliases:
   - Docker
   - 容器技术
 source:
-  - ../raw/Back-end/Docker.md
-  - ../Wiki/elasticsearch/es-docker.md
+  - [[../raw/Back-end/Docker.md]]
+  - [[../Wiki/elasticsearch/es-docker.md]]
 tags:
   - domain/docker
   - concept/moc

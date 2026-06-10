@@ -6,8 +6,7 @@ aliases:
   - test pyramid
   - testpyramid
   - 软件测试层次
-source:
-  - ../raw/Front-end/Tests.md
+source: [[../raw/Front-end/Tests.md]]
 tags:
   - domain/testing
   - concept/architecture

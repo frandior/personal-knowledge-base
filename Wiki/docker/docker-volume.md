@@ -7,8 +7,7 @@ aliases:
   - 数据卷
   - 绑定挂载
   - bind mount
-source:
-  - ../raw/Back-end/Docker.md
+source: [[../raw/Back-end/Docker.md]]
 tags:
   - domain/docker
   - concept/volume

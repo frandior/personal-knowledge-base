@@ -6,8 +6,7 @@ aliases:
   - docker-compose
   - compose
   - docker compose
-source:
-  - ../raw/Back-end/Docker.md
+source: [[../raw/Back-end/Docker.md]]
 tags:
   - domain/docker
   - concept/compose

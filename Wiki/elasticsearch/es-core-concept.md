@@ -8,8 +8,7 @@ aliases:
   - Document
   - Mapping概念
   - DSL概念
-source:
-  - ../raw/Back-end/Elasticsearch.md
+source: [[../raw/Back-end/Elasticsearch.md]]
 tags:
   - domain/elasticsearch
   - concept/core-concept

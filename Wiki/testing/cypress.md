@@ -6,8 +6,7 @@ aliases:
   - Cypress
   - 集成测试
   - 组件测试
-source:
-  - ../raw/Front-end/Tests.md
+source: [[../raw/Front-end/Tests.md]]
 tags:
   - domain/testing
   - concept/integration-test

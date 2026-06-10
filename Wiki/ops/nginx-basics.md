@@ -57,6 +57,8 @@ systemctl status nginx.service  # 查看状态
 ## 关联笔记
 
 - [[ops/process-management]] — 后台进程管理与 nohup
+- [[ops/firewall-basics]] — Nginx 端口监听需配合防火墙配置
+- [[ops/_moc]] — 运维工具全貌
 
 ## 待补充/疑问
 

@@ -5,8 +5,7 @@ aliases:
   - docker命令
   - docker command
   - docker 命令速查
-source:
-  - ../raw/Back-end/Docker.md
+source: [[../raw/Back-end/Docker.md]]
 tags:
   - domain/docker
   - concept/command

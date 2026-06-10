@@ -40,6 +40,8 @@ vi/vim 是 Linux 最常用的终端文本编辑器，三种核心模式：普通
 ## 关联笔记
 
 - [[ops/file-operations]] — 配合 vim 进行文件创建与编辑
+- [[ops/process-management]] — 编写和编辑 shell 脚本
+- [[ops/_moc]] — 运维工具全貌
 
 ## 待补充/疑问
 

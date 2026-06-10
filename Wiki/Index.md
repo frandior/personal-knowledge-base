@@ -39,6 +39,7 @@ Wiki 知识库的统一导航页面。整合分类索引、状态概览、页面
 | 索引优化, 最左前缀, 覆盖索引, 索引下推, Explain, 批量插入, 分页优化, 锁升级 | [[database/mysql-index-optimize]] | 数据库 |
 | MySQL 运维, mysqld, mysqlbinlog, 备份, 远程连接 | [[database/mysql-ops]] | 数据库 |
 | 分库分表, 分片, 雪花算法, 垂直拆分, 水平拆分 | [[database/sharding]] | 数据库 |
+| Redis, redis-cli, 数据结构, String, Hash, List, Set, SortedSet, GEO, BitMap, HyperLogLog, key 规范, 缓存 | [[database/redis-basics]] | 数据库 |
 | OAuth2, 授权码, PKCE, 刷新令牌, 四种授权模式 | [[architecture/oauth2]] | 架构 |
 | JWT, Token, 签名, 无状态认证, Header/Payload | [[architecture/jwt]] | 架构 |
 | SSO, 单点登录, CAS, Session 共享 | [[architecture/sso-comparison]] | 架构 |

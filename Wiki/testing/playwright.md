@@ -6,8 +6,7 @@ aliases:
   - Playwright
   - E2E测试
   - 端到端测试
-source:
-  - ../raw/Front-end/Tests.md
+source: [[../raw/Front-end/Tests.md]]
 tags:
   - domain/testing
   - concept/e2e-test

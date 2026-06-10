@@ -234,3 +234,44 @@ grep "^## \[" log.md | tail -5
 
 ## 待补充/疑问
 - 每次 ingest 操作后需追记日志条目
+
+## [2026-06-10] ingest | Redis 基础知识摄入
+
+### 涉及文件
+- 新建: Wiki/database/redis-basics.md
+- 更新: Wiki/database/_moc.md（新增 Redis 条目 + Raw 素材引用）
+- 更新: Wiki/Index.md（新增 Redis 关键词→笔记映射）
+
+### 变更摘要
+- 素材源: Raw/Back-end/Redis.md（已修改的内容素材）
+- 提炼为 [[database/redis-basics]] 原子笔记，覆盖 5 种基本 + 3 种高级数据类型、常用命令精讲、Key 命名规范
+- 关联 [[spring/spring-cache]]（Redis 作为分布式缓存实现）
+
+### 关联文件
+- Diff: [[../Diff/20260610-1600-redis-ingest.diff]]
+- Raw: [[../raw/Back-end/Redis.md]]
+
+## [2026-06-10] lint | 全量质量审计
+
+### 检查范围
+- 覆盖 11 个领域 54 个原子笔记 + MOC
+- 检查维度：引用完整性 / 关联合理性 / 格式规范性 / 重复零散 / MOC 完整性 / 出链密度 / 孤立页面 / 别名同步
+
+### 发现概要
+- 🔴 高：database/_moc.md 缺少 mysql-ops 条目
+- 🟡 中：3 页出链不足（redis-basics / nginx-basics / vim-basics）
+- 🟡 中：5 个领域的 source 字段格式与模板不一致
+- 🟢 低：database/_moc.md 概览描述未同步 Redis 新增
+
+### 关联文件
+- Report: [[../Report/20260610-1615-lint-report.md]]
+
+## [2026-06-10] fix | Lint 报告问题修复
+
+### 修复清单
+- 🔴 database/_moc.md：补录 mysql-ops 条目 + 更新概览描述（含 Redis）
+- 🟡 出链密度修复：redis-basics（+2 链）、nginx-basics（+2 链）、vim-basics（+2 链）
+- 🟡 source 格式统一：docker/ 领域 5 页 + elasticsearch/ 领域 6 页 + testing/ 领域 4 页，统一为标量 wikilink 格式
+
+### 关联文件
+- Diff: [[../Diff/20260610-1620-lint-fixes.diff]]

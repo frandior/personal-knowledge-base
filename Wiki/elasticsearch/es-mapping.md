@@ -6,8 +6,7 @@ aliases:
   - elasticsearch mapping
   - 映射
   - 字段映射
-source:
-  - ../raw/Back-end/Elasticsearch.md
+source: [[../raw/Back-end/Elasticsearch.md]]
 tags:
   - domain/elasticsearch
   - concept/mapping

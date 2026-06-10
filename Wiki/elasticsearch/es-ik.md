@@ -6,8 +6,7 @@ aliases:
   - IK Analyzer
   - ik_smart
   - ik_max_word
-source:
-  - ../raw/Back-end/Elasticsearch.md
+source: [[../raw/Back-end/Elasticsearch.md]]
 tags:
   - domain/elasticsearch
   - concept/ik

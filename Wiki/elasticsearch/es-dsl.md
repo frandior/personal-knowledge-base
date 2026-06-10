@@ -6,8 +6,7 @@ aliases:
   - elasticsearch DSL
   - Query DSL
   - ES查询语法
-source:
-  - ../raw/Back-end/Elasticsearch.md
+source: [[../raw/Back-end/Elasticsearch.md]]
 tags:
   - domain/elasticsearch
   - concept/dsl

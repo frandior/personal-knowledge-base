@@ -7,8 +7,7 @@ aliases:
   - bridge模式
   - host模式
   - overlay模式
-source:
-  - ../raw/Back-end/Docker.md
+source: [[../raw/Back-end/Docker.md]]
 tags:
   - domain/docker
   - concept/network

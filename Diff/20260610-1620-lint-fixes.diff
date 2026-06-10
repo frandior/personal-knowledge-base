@@ -1,0 +1,317 @@
+warning: in the working copy of 'Wiki/Index.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Wiki/log.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Wiki/spring/spring-cache.md', LF will be replaced by CRLF the next time Git touches it
+diff --git a/Wiki/Index.md b/Wiki/Index.md
+index 3f742d7..ac76bfa 100644
+--- a/Wiki/Index.md
++++ b/Wiki/Index.md
+@@ -39,6 +39,7 @@ Wiki 知识库的统一导航页面。整合分类索引、状态概览、页面
+ | 索引优化, 最左前缀, 覆盖索引, 索引下推, Explain, 批量插入, 分页优化, 锁升级 | [[database/mysql-index-optimize]] | 数据库 |
+ | MySQL 运维, mysqld, mysqlbinlog, 备份, 远程连接 | [[database/mysql-ops]] | 数据库 |
+ | 分库分表, 分片, 雪花算法, 垂直拆分, 水平拆分 | [[database/sharding]] | 数据库 |
++| Redis, redis-cli, 数据结构, String, Hash, List, Set, SortedSet, GEO, BitMap, HyperLogLog, key 规范, 缓存 | [[database/redis-basics]] | 数据库 |
+ | OAuth2, 授权码, PKCE, 刷新令牌, 四种授权模式 | [[architecture/oauth2]] | 架构 |
+ | JWT, Token, 签名, 无状态认证, Header/Payload | [[architecture/jwt]] | 架构 |
+ | SSO, 单点登录, CAS, Session 共享 | [[architecture/sso-comparison]] | 架构 |
+diff --git a/Wiki/database/_moc.md b/Wiki/database/_moc.md
+index bb0a2f8..2fce240 100644
+--- a/Wiki/database/_moc.md
++++ b/Wiki/database/_moc.md
+@@ -7,7 +7,7 @@ tags:
+ ---
+ 
+ ## 领域概览
+-MySQL 数据库核心知识体系，涵盖存储引擎、InnoDB 引擎原理（B+树索引、MVCC、锁机制）、SQL 索引优化策略以及数据库分库分表方案。
++数据库核心知识体系：MySQL 存储引擎、InnoDB 引擎原理（B+树索引、MVCC、锁机制）、SQL 索引优化策略以及数据库分库分表方案；Redis 缓存数据库基础。
+ 
+ ## 原子笔记清单
+ | 笔记 | 摘要 | 优先级 |
+@@ -17,9 +17,12 @@ MySQL 数据库核心知识体系，涵盖存储引擎、InnoDB 引擎原理（B
+ | [[database/innodb-mvcc]] | Undo Log 版本链、ReadView 规则、快照读 vs 当前读、RC/RR 差异 | 🔥 热点 |
+ | [[database/mysql-index-optimize]] | 最左前缀原则、覆盖索引、索引下推（ICP）、Explain Extra 分析 | 🔥 热点 |
+ | [[database/sharding]] | 垂直拆分 vs 水平拆分、分片策略、全局主键、跨分片查询问题 | 进阶 |
++| [[database/mysql-ops]] | MySQL 启动/状态/备份/日志查看等运维命令速查 | 基础 |
++| [[database/redis-basics]] | Redis 数据类型、常用命令、key 规范；分布式缓存基础 | 基础 |
+ 
+ ## 关联 Raw 素材
+ - [[../raw/Back-end/SQL.md]]
++- [[../raw/Back-end/Redis.md]]
+ 
+ ## 关联领域
+ - [[java/_moc|Java 领域]]
+diff --git a/Wiki/docker/_moc.md b/Wiki/docker/_moc.md
+index 8bb7ba1..03be134 100644
+--- a/Wiki/docker/_moc.md
++++ b/Wiki/docker/_moc.md
+@@ -6,8 +6,8 @@ aliases:
+   - Docker
+   - 容器技术
+ source:
+-  - ../raw/Back-end/Docker.md
+-  - ../Wiki/elasticsearch/es-docker.md
++  - [[../raw/Back-end/Docker.md]]
++  - [[../Wiki/elasticsearch/es-docker.md]]
+ tags:
+   - domain/docker
+   - concept/moc
+diff --git a/Wiki/docker/docker-command.md b/Wiki/docker/docker-command.md
+index 7fe6303..a282558 100644
+--- a/Wiki/docker/docker-command.md
++++ b/Wiki/docker/docker-command.md
+@@ -5,8 +5,7 @@ aliases:
+   - docker命令
+   - docker command
+   - docker 命令速查
+-source:
+-  - ../raw/Back-end/Docker.md
++source: [[../raw/Back-end/Docker.md]]
+ tags:
+   - domain/docker
+   - concept/command
+diff --git a/Wiki/docker/docker-compose.md b/Wiki/docker/docker-compose.md
+index 8c1ebfb..37beee5 100644
+--- a/Wiki/docker/docker-compose.md
++++ b/Wiki/docker/docker-compose.md
+@@ -6,8 +6,7 @@ aliases:
+   - docker-compose
+   - compose
+   - docker compose
+-source:
+-  - ../raw/Back-end/Docker.md
++source: [[../raw/Back-end/Docker.md]]
+ tags:
+   - domain/docker
+   - concept/compose
+diff --git a/Wiki/docker/docker-network.md b/Wiki/docker/docker-network.md
+index 67c61c6..a1ddaa3 100644
+--- a/Wiki/docker/docker-network.md
++++ b/Wiki/docker/docker-network.md
+@@ -7,8 +7,7 @@ aliases:
+   - bridge模式
+   - host模式
+   - overlay模式
+-source:
+-  - ../raw/Back-end/Docker.md
++source: [[../raw/Back-end/Docker.md]]
+ tags:
+   - domain/docker
+   - concept/network
+diff --git a/Wiki/docker/docker-volume.md b/Wiki/docker/docker-volume.md
+index 565cc38..470ea2d 100644
+--- a/Wiki/docker/docker-volume.md
++++ b/Wiki/docker/docker-volume.md
+@@ -7,8 +7,7 @@ aliases:
+   - 数据卷
+   - 绑定挂载
+   - bind mount
+-source:
+-  - ../raw/Back-end/Docker.md
++source: [[../raw/Back-end/Docker.md]]
+ tags:
+   - domain/docker
+   - concept/volume
+diff --git a/Wiki/elasticsearch/es-core-concept.md b/Wiki/elasticsearch/es-core-concept.md
+index b0c3c3d..107d9d7 100644
+--- a/Wiki/elasticsearch/es-core-concept.md
++++ b/Wiki/elasticsearch/es-core-concept.md
+@@ -8,8 +8,7 @@ aliases:
+   - Document
+   - Mapping概念
+   - DSL概念
+-source:
+-  - ../raw/Back-end/Elasticsearch.md
++source: [[../raw/Back-end/Elasticsearch.md]]
+ tags:
+   - domain/elasticsearch
+   - concept/core-concept
+diff --git a/Wiki/elasticsearch/es-docker.md b/Wiki/elasticsearch/es-docker.md
+index 35b1fc8..bf376fd 100644
+--- a/Wiki/elasticsearch/es-docker.md
++++ b/Wiki/elasticsearch/es-docker.md
+@@ -6,8 +6,7 @@ aliases:
+   - elasticsearch docker
+   - ES Docker
+   - 单节点ES
+-source:
+-  - ../raw/Back-end/Elasticsearch.md
++source: [[../raw/Back-end/Elasticsearch.md]]
+ tags:
+   - domain/elasticsearch
+   - concept/deployment
+diff --git a/Wiki/elasticsearch/es-dsl.md b/Wiki/elasticsearch/es-dsl.md
+index a0c3d49..eafeccd 100644
+--- a/Wiki/elasticsearch/es-dsl.md
++++ b/Wiki/elasticsearch/es-dsl.md
+@@ -6,8 +6,7 @@ aliases:
+   - elasticsearch DSL
+   - Query DSL
+   - ES查询语法
+-source:
+-  - ../raw/Back-end/Elasticsearch.md
++source: [[../raw/Back-end/Elasticsearch.md]]
+ tags:
+   - domain/elasticsearch
+   - concept/dsl
+diff --git a/Wiki/elasticsearch/es-ik.md b/Wiki/elasticsearch/es-ik.md
+index ca13446..da9fd88 100644
+--- a/Wiki/elasticsearch/es-ik.md
++++ b/Wiki/elasticsearch/es-ik.md
+@@ -6,8 +6,7 @@ aliases:
+   - IK Analyzer
+   - ik_smart
+   - ik_max_word
+-source:
+-  - ../raw/Back-end/Elasticsearch.md
++source: [[../raw/Back-end/Elasticsearch.md]]
+ tags:
+   - domain/elasticsearch
+   - concept/ik
+diff --git a/Wiki/elasticsearch/es-inverted-index.md b/Wiki/elasticsearch/es-inverted-index.md
+index 6b5284b..e4a977f 100644
+--- a/Wiki/elasticsearch/es-inverted-index.md
++++ b/Wiki/elasticsearch/es-inverted-index.md
+@@ -5,8 +5,7 @@ aliases:
+   - 倒排索引
+   - inverted index
+   - 全文检索原理
+-source:
+-  - ../raw/Back-end/Elasticsearch.md
++source: [[../raw/Back-end/Elasticsearch.md]]
+ tags:
+   - domain/elasticsearch
+   - concept/inverted-index
+diff --git a/Wiki/elasticsearch/es-mapping.md b/Wiki/elasticsearch/es-mapping.md
+index 2e7954b..20f9187 100644
+--- a/Wiki/elasticsearch/es-mapping.md
++++ b/Wiki/elasticsearch/es-mapping.md
+@@ -6,8 +6,7 @@ aliases:
+   - elasticsearch mapping
+   - 映射
+   - 字段映射
+-source:
+-  - ../raw/Back-end/Elasticsearch.md
++source: [[../raw/Back-end/Elasticsearch.md]]
+ tags:
+   - domain/elasticsearch
+   - concept/mapping
+diff --git a/Wiki/log.md b/Wiki/log.md
+index c6e818d..2befe9e 100644
+--- a/Wiki/log.md
++++ b/Wiki/log.md
+@@ -234,3 +234,34 @@ grep "^## \[" log.md | tail -5
+ 
+ ## 待补充/疑问
+ - 每次 ingest 操作后需追记日志条目
++
++## [2026-06-10] ingest | Redis 基础知识摄入
++
++### 涉及文件
++- 新建: Wiki/database/redis-basics.md
++- 更新: Wiki/database/_moc.md（新增 Redis 条目 + Raw 素材引用）
++- 更新: Wiki/Index.md（新增 Redis 关键词→笔记映射）
++
++### 变更摘要
++- 素材源: Raw/Back-end/Redis.md（已修改的内容素材）
++- 提炼为 [[database/redis-basics]] 原子笔记，覆盖 5 种基本 + 3 种高级数据类型、常用命令精讲、Key 命名规范
++- 关联 [[spring/spring-cache]]（Redis 作为分布式缓存实现）
++
++### 关联文件
++- Diff: [[../Diff/20260610-1600-redis-ingest.diff]]
++- Raw: [[../raw/Back-end/Redis.md]]
++
++## [2026-06-10] lint | 全量质量审计
++
++### 检查范围
++- 覆盖 11 个领域 54 个原子笔记 + MOC
++- 检查维度：引用完整性 / 关联合理性 / 格式规范性 / 重复零散 / MOC 完整性 / 出链密度 / 孤立页面 / 别名同步
++
++### 发现概要
++- 🔴 高：database/_moc.md 缺少 mysql-ops 条目
++- 🟡 中：3 页出链不足（redis-basics / nginx-basics / vim-basics）
++- 🟡 中：5 个领域的 source 字段格式与模板不一致
++- 🟢 低：database/_moc.md 概览描述未同步 Redis 新增
++
++### 关联文件
++- Report: [[../Report/20260610-1615-lint-report.md]]
+diff --git a/Wiki/ops/nginx-basics.md b/Wiki/ops/nginx-basics.md
+index 4ef115a..cbf8d2a 100644
+--- a/Wiki/ops/nginx-basics.md
++++ b/Wiki/ops/nginx-basics.md
+@@ -57,6 +57,8 @@ systemctl status nginx.service  # 查看状态
+ ## 关联笔记
+ 
+ - [[ops/process-management]] — 后台进程管理与 nohup
++- [[ops/firewall-basics]] — Nginx 端口监听需配合防火墙配置
++- [[ops/_moc]] — 运维工具全貌
+ 
+ ## 待补充/疑问
+ 
+diff --git a/Wiki/ops/vim-basics.md b/Wiki/ops/vim-basics.md
+index a257f40..fb968a3 100644
+--- a/Wiki/ops/vim-basics.md
++++ b/Wiki/ops/vim-basics.md
+@@ -40,6 +40,8 @@ vi/vim 是 Linux 最常用的终端文本编辑器，三种核心模式：普通
+ ## 关联笔记
+ 
+ - [[ops/file-operations]] — 配合 vim 进行文件创建与编辑
++- [[ops/process-management]] — 编写和编辑 shell 脚本
++- [[ops/_moc]] — 运维工具全貌
+ 
+ ## 待补充/疑问
+ 
+diff --git a/Wiki/testing/cypress.md b/Wiki/testing/cypress.md
+index 4ac5b72..92fdb0b 100644
+--- a/Wiki/testing/cypress.md
++++ b/Wiki/testing/cypress.md
+@@ -6,8 +6,7 @@ aliases:
+   - Cypress
+   - 集成测试
+   - 组件测试
+-source:
+-  - ../raw/Front-end/Tests.md
++source: [[../raw/Front-end/Tests.md]]
+ tags:
+   - domain/testing
+   - concept/integration-test
+diff --git a/Wiki/testing/playwright.md b/Wiki/testing/playwright.md
+index 1ae1b0b..5e6b6ec 100644
+--- a/Wiki/testing/playwright.md
++++ b/Wiki/testing/playwright.md
+@@ -6,8 +6,7 @@ aliases:
+   - Playwright
+   - E2E测试
+   - 端到端测试
+-source:
+-  - ../raw/Front-end/Tests.md
++source: [[../raw/Front-end/Tests.md]]
+ tags:
+   - domain/testing
+   - concept/e2e-test
+diff --git a/Wiki/testing/test-pyramid.md b/Wiki/testing/test-pyramid.md
+index 17c662a..f6aa1cb 100644
+--- a/Wiki/testing/test-pyramid.md
++++ b/Wiki/testing/test-pyramid.md
+@@ -6,8 +6,7 @@ aliases:
+   - test pyramid
+   - testpyramid
+   - 软件测试层次
+-source:
+-  - ../raw/Front-end/Tests.md
++source: [[../raw/Front-end/Tests.md]]
+ tags:
+   - domain/testing
+   - concept/architecture
+diff --git a/Wiki/testing/vitest.md b/Wiki/testing/vitest.md
+index acba94b..af74373 100644
+--- a/Wiki/testing/vitest.md
++++ b/Wiki/testing/vitest.md
+@@ -7,8 +7,7 @@ aliases:
+   - 单元测试
+   - unit test
+   - @testing-library
+-source:
+-  - ../raw/Front-end/Tests.md
++source: [[../raw/Front-end/Tests.md]]
+ tags:
+   - domain/testing
+   - concept/unit-test

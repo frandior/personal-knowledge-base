@@ -1,0 +1,29 @@
+warning: in the working copy of 'Wiki/Index.md', LF will be replaced by CRLF the next time Git touches it
+diff --git a/Wiki/Index.md b/Wiki/Index.md
+index 3f742d7..ac76bfa 100644
+--- a/Wiki/Index.md
++++ b/Wiki/Index.md
+@@ -39,6 +39,7 @@ Wiki 知识库的统一导航页面。整合分类索引、状态概览、页面
+ | 索引优化, 最左前缀, 覆盖索引, 索引下推, Explain, 批量插入, 分页优化, 锁升级 | [[database/mysql-index-optimize]] | 数据库 |
+ | MySQL 运维, mysqld, mysqlbinlog, 备份, 远程连接 | [[database/mysql-ops]] | 数据库 |
+ | 分库分表, 分片, 雪花算法, 垂直拆分, 水平拆分 | [[database/sharding]] | 数据库 |
++| Redis, redis-cli, 数据结构, String, Hash, List, Set, SortedSet, GEO, BitMap, HyperLogLog, key 规范, 缓存 | [[database/redis-basics]] | 数据库 |
+ | OAuth2, 授权码, PKCE, 刷新令牌, 四种授权模式 | [[architecture/oauth2]] | 架构 |
+ | JWT, Token, 签名, 无状态认证, Header/Payload | [[architecture/jwt]] | 架构 |
+ | SSO, 单点登录, CAS, Session 共享 | [[architecture/sso-comparison]] | 架构 |
+diff --git a/Wiki/database/_moc.md b/Wiki/database/_moc.md
+index bb0a2f8..76008bf 100644
+--- a/Wiki/database/_moc.md
++++ b/Wiki/database/_moc.md
+@@ -17,9 +17,11 @@ MySQL 数据库核心知识体系，涵盖存储引擎、InnoDB 引擎原理（B
+ | [[database/innodb-mvcc]] | Undo Log 版本链、ReadView 规则、快照读 vs 当前读、RC/RR 差异 | 🔥 热点 |
+ | [[database/mysql-index-optimize]] | 最左前缀原则、覆盖索引、索引下推（ICP）、Explain Extra 分析 | 🔥 热点 |
+ | [[database/sharding]] | 垂直拆分 vs 水平拆分、分片策略、全局主键、跨分片查询问题 | 进阶 |
++| [[database/redis-basics]] | Redis 数据类型、常用命令、key 规范；分布式缓存基础 | 基础 |
+ 
+ ## 关联 Raw 素材
+ - [[../raw/Back-end/SQL.md]]
++- [[../raw/Back-end/Redis.md]]
+ 
+ ## 关联领域
+ - [[java/_moc|Java 领域]]

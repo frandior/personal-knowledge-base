@@ -5,8 +5,7 @@ aliases:
   - 倒排索引
   - inverted index
   - 全文检索原理
-source:
-  - ../raw/Back-end/Elasticsearch.md
+source: [[../raw/Back-end/Elasticsearch.md]]
 tags:
   - domain/elasticsearch
   - concept/inverted-index

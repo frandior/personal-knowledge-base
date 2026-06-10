@@ -7,8 +7,7 @@ aliases:
   - 单元测试
   - unit test
   - @testing-library
-source:
-  - ../raw/Front-end/Tests.md
+source: [[../raw/Front-end/Tests.md]]
 tags:
   - domain/testing
   - concept/unit-test

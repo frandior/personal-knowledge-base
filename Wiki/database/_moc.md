@@ -7,7 +7,7 @@ tags:
 ---
 
 ## 领域概览
-MySQL 数据库核心知识体系，涵盖存储引擎、InnoDB 引擎原理（B+树索引、MVCC、锁机制）、SQL 索引优化策略以及数据库分库分表方案。
+数据库核心知识体系：MySQL 存储引擎、InnoDB 引擎原理（B+树索引、MVCC、锁机制）、SQL 索引优化策略以及数据库分库分表方案；Redis 缓存数据库基础。
 
 ## 原子笔记清单
 | 笔记 | 摘要 | 优先级 |
@@ -17,9 +17,12 @@ MySQL 数据库核心知识体系，涵盖存储引擎、InnoDB 引擎原理（B
 | [[database/innodb-mvcc]] | Undo Log 版本链、ReadView 规则、快照读 vs 当前读、RC/RR 差异 | 🔥 热点 |
 | [[database/mysql-index-optimize]] | 最左前缀原则、覆盖索引、索引下推（ICP）、Explain Extra 分析 | 🔥 热点 |
 | [[database/sharding]] | 垂直拆分 vs 水平拆分、分片策略、全局主键、跨分片查询问题 | 进阶 |
+| [[database/mysql-ops]] | MySQL 启动/状态/备份/日志查看等运维命令速查 | 基础 |
+| [[database/redis-basics]] | Redis 数据类型、常用命令、key 规范；分布式缓存基础 | 基础 |
 
 ## 关联 Raw 素材
 - [[../raw/Back-end/SQL.md]]
+- [[../raw/Back-end/Redis.md]]
 
 ## 关联领域
 - [[java/_moc|Java 领域]]

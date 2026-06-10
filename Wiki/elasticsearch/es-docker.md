@@ -6,8 +6,7 @@ aliases:
   - elasticsearch docker
   - ES Docker
   - 单节点ES
-source:
-  - ../raw/Back-end/Elasticsearch.md
+source: [[../raw/Back-end/Elasticsearch.md]]
 tags:
   - domain/elasticsearch
   - concept/deployment
