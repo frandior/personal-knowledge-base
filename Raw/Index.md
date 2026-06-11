@@ -17,21 +17,21 @@ Raw/ 目录下全部原始素材的索引。标注每个文件的摄入状态（
 
 ### 🟢 Back-end（后端技术）
 
-| 文件 | 一句话描述 | 摄入状态 | Wiki 目标 |
+| 文件 | 一句话描述 | 摄入状态 | Wiki 目标                       |
 |------|-----------|---------|----------|
-| [[Java]] | Java 基础：JVM/数据类型/集合/IO/多线程/反射 | ✅ 已摄入 | [[java-core]] |
-| [[Spring]] | Spring 框架：IoC/AOP/MVC/事务 | ✅ 已摄入 | [[spring]] |
-| [[Springboot]] | Spring Boot 自动装配/Starter/配置 | ✅ 已摄入 | [[spring]] |
+| [[Java]] | Java 基础：JVM/数据类型/集合/IO/多线程/反射 | ✅ 已摄入 | [[java-core]]                 |
+| [[Spring]] | Spring 框架：IoC/AOP/MVC/事务 | ✅ 已摄入 | [[spring]]                    |
+| [[Springboot]] | Spring Boot 自动装配/Starter/配置 | ✅ 已摄入 | [[spring]]                    |
 | [[SpringCloud]] | 微服务组件：Nacos/Gateway/Feign/Sentinel | ✅ 已摄入 | [[spring]] + [[architecture]] |
-| [[SQL]] | MySQL：CRUD/索引/InnoDB/分库分表 | ✅ 已摄入 | [[database]] |
-| [[Mybatis]] | MyBatis/MyBatis-Plus：XML映射/分页/BaseMapper | ✅ 已摄入 | [[mybatis]] |
-| [[RabbitMQ]] | 消息队列：五种工作模式/Spring集成 | ✅ 已摄入 | [[message-queue]] |
-| [[Docker]] | 容器技术：命令/数据卷/Dockerfile/Compose | ✅ 已摄入 | [[docker]] |
-| [[Elasticsearch]] | 全文搜索：倒排索引/Mapping/IK分词器 | ✅ 已摄入 | [[elasticsearch]] |
-| [[Yudao Cloud]] | Yudao Cloud 基础：BaseMapperX/MapStruct | ✅ 已摄入 | [[Yudao Cloud]] |
-| [[Yudao Cloud]] | Yudao Cloud 进阶：微服务模块/Feign/RPC | ✅ 已摄入 | [[Yudao Cloud]] |
-| [[Architecture Design]] | 架构设计：OAuth2/JWT/SSO/分布式事务 | ✅ 已摄入 | [[architecture]] |
-| [[Intellij]] | IntelliJ IDEA 配置与快捷键 | ❌ 未摄入 | 建议补充 [[resource]] |
+| [[SQL]] | MySQL：CRUD/索引/InnoDB/分库分表 | ✅ 已摄入 | [[database]]                  |
+| [[Mybatis]] | MyBatis/MyBatis-Plus：XML映射/分页/BaseMapper | ✅ 已摄入 | [[mybatis]]                   |
+| [[RabbitMQ]] | 消息队列：五种工作模式/Spring集成 | ✅ 已摄入 | [[message-queue]]             |
+| [[Docker]] | 容器技术：命令/数据卷/Dockerfile/Compose | ✅ 已摄入 | [[docker]]                    |
+| [[Elasticsearch]] | 全文搜索：倒排索引/Mapping/IK分词器 | ✅ 已摄入 | [[elasticsearch]]             |
+| [[Yudao Cloud]] | Yudao Cloud 基础：BaseMapperX/MapStruct | ✅ 已摄入 | [[Yudao Cloud]]               |
+| [[Yudao Cloud]] | Yudao Cloud 进阶：微服务模块/Feign/RPC | ✅ 已摄入 | [[Yudao Cloud]]               |
+| [[Architecture Design]] | 架构设计：OAuth2/JWT/SSO/分布式事务 | ✅ 已摄入 | [[architecture]]              |
+| [[Intellij]] | IntelliJ IDEA 配置与快捷键 | ❌ 未摄入 |                               |
 
 ### 🟡 Front-end（前端技术）
 
@@ -55,23 +55,23 @@ Raw/ 目录下全部原始素材的索引。标注每个文件的摄入状态（
 
 ### 🔵 Base（基础理论）
 
-| 文件 | 一句话描述 | 摄入状态 | Wiki 目标 |
+| 文件 | 一句话描述 | 摄入状态 | Wiki 目标            |
 |------|-----------|---------|----------|
-| [[Network]] | 计算机网络：OSI七层/TCP/UDP/HTTP/DNS | ❌ 未摄入 | 建议新建 `network` |
-| [[算法]] | 算法基础：时间/空间复杂度/排序/搜索 | ❌ 未摄入 | 建议新建 `algorithms` |
+| [[Network]] | 计算机网络：OSI七层/TCP/UDP/HTTP/DNS | ❌ 未摄入 | 建议新建 `network`     |
+| [[算法]] | 算法基础：时间/空间复杂度/排序/搜索 | ❌ 未摄入 | 建议新建 `algorithms`  |
 | [[面向对象]] | OOP 核心：封装/继承/多态/设计原则 | ❌ 未摄入 | 建议补充 [[java-core]] |
-| [[正则]] | 正则表达式语法与常用模式 | ❌ 未摄入 | 建议补充 [[resource]] |
+| [[正则]] | 正则表达式语法与常用模式 | ❌ 未摄入 |                    |
 
 ### 🟣 Utils（工具链）
 
-| 文件 | 一句话描述 | 摄入状态 | Wiki 目标 |
-|------|-----------|---------|----------|
-| [[Git]] | Git 版本控制：分支/合并/回滚/工作流 | ❌ 未摄入 | 建议新建 `git` |
-| [[MacOS]] | macOS 开发环境配置与技巧 | ❌ 未摄入 | 建议新建 `macos` |
-| [[Claude Code]] | Claude Code CLI 使用指南 | ❌ 未摄入 | 建议新建 `claude-code` |
-| [[Nexus]] | Nexus 私有仓库搭建与使用 | ❌ 未摄入 | 建议补充 [[resource]] |
-| [[运维工具]] | 运维工具链：Nginx/PM2/防火墙/Crontab/Vim/文件操作 | ✅ 已摄入 | [[../Wiki/ops/_moc]] |
-| [[Zettelkasten （原子笔记法）]] | Zettelkasten 笔记方法论 | ❌ 未摄入 | 建议补充 [[resource]] |
+| 文件                       | 一句话描述                                | 摄入状态  | Wiki 目标              |
+| ------------------------ | ------------------------------------ | ----- | -------------------- |
+| [[Git]]                  | Git 版本控制：分支/合并/回滚/工作流                | ❌ 未摄入 | 建议新建 `git`           |
+| [[MacOS]]                | macOS 开发环境配置与技巧                      | ❌ 未摄入 | 建议新建 `macos`         |
+| [[Claude Code]]          | Claude Code CLI 使用指南                 | ❌ 未摄入 | 建议新建 `claude-code`   |
+| [[Nexus]]                | Nexus 私有仓库搭建与使用                      | ❌ 未摄入 |                      |
+| [[运维工具]]                 | 运维工具链：Nginx/PM2/防火墙/Crontab/Vim/文件操作 | ✅ 已摄入 | [[../Wiki/ops/_moc]] |
+| [[Zettelkasten （原子笔记法）]] | Zettelkasten 笔记方法论                   | ❌ 未摄入 |                      |
 
 ### 🟠 Project Management（项目管理）
 
@@ -96,12 +96,12 @@ Raw/ 目录下全部原始素材的索引。标注每个文件的摄入状态（
 ## 摄入优先级建议
 
 ### 第一批（高优先级，建议立即摄入）
-| 优先级 | 文件 | 原因 |
+| 优先级 | 文件 | 原因                         |
 |--------|------|------|
-| 🔴 | `Base/Network.md` | 后端架构/微服务通信的基础依赖 |
+| 🔴 | `Base/Network.md` | 后端架构/微服务通信的基础依赖            |
 | 🔴 | `Base/面向对象.md` | [[java-core]] 标注待补充 OOP 章节 |
-| 🔴 | `Base/算法.md` | [[java-core]] 标注待补充算法基础 |
-| 🔴 | `Back-end/Intellij.md` | [[resource]] 工具链欠缺 IDEA 配置 |
+| 🔴 | `Base/算法.md` | [[java-core]] 标注待补充算法基础    |
+| 🔴 | `Back-end/Intellij.md` | 工具链欠缺 IDEA 配置              |
 
 ### 第二批（中优先级，建议逐批摄入）
 | 优先级 | 分类 | 文件数 | 建议策略 |

@@ -15,6 +15,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ├── CLAUDE.md          # 本文件 — LLM 行为规则（Schema）
 ├── README.md          # 仓库架构说明
 ├── Raw/               # 【只读】原始素材，禁止修改
+│   ├── Index.md       # 关键词映射表
 │   ├── Back-end/      # 后端技术（Java/Spring/Docker/SQL 等）
 │   ├── Front-end/     # 前端技术（Vue3/TS/Vite 等）
 │   ├── Base/          # 基础理论（网络/算法/OOP 等）
@@ -53,11 +54,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 │   ├── testing/               # 测试领域
 │   │   ├── _moc.md
 │   │   └── ...
-│   ├── yudao/                 # Yudao 领域
-│   │   ├── _moc.md
-│   │   └── ...
-│   ├── practice/              # 实践技巧汇总（单页）
-│   └── resource/              # 资源工具汇总（单页）
+│   └── yudao/                 # Yudao 领域
+│       ├── _moc.md
+│       └── ...
 ├── Prompt/            # LLM 工作流提示词模板
 │   ├── Ingest.md      # 摄入流程：Raw → Wiki
 │   ├── Query.md       # 查询流程：Wiki → 回答 → 沉淀回 Wiki
