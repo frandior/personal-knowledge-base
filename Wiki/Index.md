@@ -56,6 +56,7 @@ Wiki 知识库的统一导航页面。整合分类索引、状态概览、页面
 | vim, vi, 编辑器, vim 命令 | [[ops/vim-basics]] | 运维 |
 | Linux 文件操作, mkdir, tar, rsync, tail | [[ops/file-operations]] | 运维 |
 | nohup, 后台进程, shell 脚本, shebang | [[ops/process-management]] | 运维 |
+| Obsidian, Obsidian 环境搭建, Obsidian 插件, Web Clipper, Obsidian Web Clipper, Obsidian setup | [[obsidian/obsidian-basics]] | Obsidian |
 
 ## 领域入口（MOC 导航）
 - [[java/_moc|Java 领域]]
@@ -69,6 +70,7 @@ Wiki 知识库的统一导航页面。整合分类索引、状态概览、页面
 - [[testing/_moc|测试领域]]
 - [[yudao/_moc|Yudao 领域]]
 - [[ops/_moc|运维工具领域]]
+- [[obsidian/_moc|Obsidian 领域]]
 
 ## 页面清单
 

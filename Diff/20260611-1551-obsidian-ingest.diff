@@ -1,0 +1,110 @@
+================================================================================
+摄入来源: Raw/Utils/Obsidian.md
+操作: 新建 obsidian 领域 + 核心原子笔记 + 更新 Index.md
+日期: 2026-06-11 15:51
+================================================================================
+
+--- 新建文件: Wiki/obsidian/_moc.md ---
+
+---
+title: Obsidian · MOC
+status: draft
+aliases:
+  - Obsidian
+  - obsidian
+source:
+  - ../raw/Utils/Obsidian.md
+tags:
+  - domain/obsidian
+  - concept/moc
+---
+
+## 原子笔记清单
+
+| 笔记 | 说明 |
+|------|------|
+| [[obsidian/obsidian-basics]] | Obsidian 环境搭建、仓库结构、插件生态与网页剪藏 |
+
+## 关联笔记
+
+- [[ops/_moc]] — 其他工具链（Git/PM2/Nginx）入口
+- [[../Prompt/Ingest]] — 本 Wiki 的摄入流程，与仓库三层架构对应
+
+--- 新建文件: Wiki/obsidian/obsidian-basics.md ---
+
+---
+title: Obsidian 基础
+aliases:
+  - Obsidian
+  - Obsidian 环境搭建
+  - Obsidian 插件
+  - Web Clipper
+  - Obsidian Web Clipper
+  - Obsidian setup
+status: draft
+source: [[../raw/Utils/Obsidian.md]]
+tags:
+  - domain/obsidian
+  - concept/basics
+---
+
+## 核心内容
+
+Obsidian 是个人知识库工具，以本地 Markdown 文件作为 Vault，实现纯文本便携与长期可访问。
+
+### 环境搭建
+官网下载 → 准备 Git 仓库（GitHub/Gitee 用于多端同步）→ 创建空文件夹 → Obsidian 打开为 Vault。
+
+### 仓库结构
+采用 `Raw/`（原始素材）→ `Wiki/`（原子笔记）→ `Prompt/`（LLM 流程定义）三层架构，详见 [[README]]。
+
+### 插件生态
+- **obsidian-git**：版本控制与多端同步（MacOS/Windows/Android/iOS）
+- **Claudian**：Claude Code GUI，AI 自动化笔记整理
+- **DataView**：将 YAML frontmatter 视为数据，支持类 SQL 动态查询
+- **Advanced Tables**：Markdown 表格编辑增强
+- **Local REST API + MCP**：操作工作区的本地 API 接口
+- **Native MCP**：对外提供知识查询的 MCP 工具
+
+### 网页剪藏
+配合 **Obsidian Web Clipper** 浏览器扩展将网页转为 Markdown，存入 `Clippings/` 目录后统一处理图片附件。
+
+### 理论基础
+设计受 [[Zettelkasten（原子笔记法）]] 和 [LLM Wiki（Karpathy）](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) 启发。
+
+## 引用来源
+- [[../raw/Utils/Obsidian.md]]
+
+## 关联笔记
+- [[obsidian/_moc]] — Obsidian 领域入口
+- [[../Prompt/Ingest]] — 摄入流程，与仓库三层架构对应
+- [[../README]] — 仓库完整架构说明
+
+## 待补充/疑问
+- Claudian 插件具体功能与配置需进一步展开
+- Native MCP 对外接口细节待补充
+
+================================================================================
+Index.md 变更 (git diff)
+================================================================================
+
+diff --git a/Wiki/Index.md b/Wiki/Index.md
+index ac76bfa..6d7c6f6 100644
+--- a/Wiki/Index.md
++++ b/Wiki/Index.md
+@@ -56,6 +56,7 @@ Wiki 知识库的统一导航页面。整合分类索引、状态概览、页面
+ | vim, vi, 编辑器, vim 命令 | [[ops/vim-basics]] | 运维 |
+ | Linux 文件操作, mkdir, tar, rsync, tail | [[ops/file-operations]] | 运维 |
+ | nohup, 后台进程, shell 脚本, shebang | [[ops/process-management]] | 运维 |
++| Obsidian, Obsidian 环境搭建, Obsidian 插件, Web Clipper, Obsidian Web Clipper, Obsidian setup | [[obsidian/obsidian-basics]] | Obsidian |
+ 
+ ## 领域入口（MOC 导航）
+ - [[java/_moc|Java 领域]]
+@@ -69,6 +70,7 @@ Wiki 知识库的统一导航页面。整合分类索引、状态概览、页面
+ - [[testing/_moc|测试领域]]
+ - [[yudao/_moc|Yudao 领域]]
+ - [[ops/_moc|运维工具领域]]
++- [[obsidian/_moc|Obsidian 领域]]
+ 
+ ## 页面清单
+ 
