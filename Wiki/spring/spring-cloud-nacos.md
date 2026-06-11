@@ -1,6 +1,7 @@
 ---
 title: Nacos 注册中心与配置中心
 status: ready
+source: [[../raw/Back-end/SpringCloud.md]]
 tags:
   - domain/spring
   - concept/microservice

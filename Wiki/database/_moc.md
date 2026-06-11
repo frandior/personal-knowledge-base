@@ -1,6 +1,9 @@
 ---
 title: 数据库领域地图
 status: ready
+source:
+  - [[../raw/Back-end/SQL.md]]
+  - [[../raw/Back-end/Redis.md]]
 tags:
   - moc
   - domain/database

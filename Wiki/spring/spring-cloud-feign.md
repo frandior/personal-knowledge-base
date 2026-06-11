@@ -1,6 +1,7 @@
 ---
 title: Feign 声明式 HTTP 客户端
 status: ready
+source: [[../raw/Back-end/SpringCloud.md]]
 tags:
   - domain/spring
   - concept/microservice

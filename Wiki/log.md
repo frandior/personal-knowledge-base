@@ -5,6 +5,9 @@ owners: 个人知识库
 source_count: 0
 last_reviewed: 2026-06-08
 sensitivity: internal
+tags:
+  - meta
+  - log
 ---
 
 ## 摘要
@@ -46,3 +49,15 @@ grep "^## \[" log.md | tail -5
 - **更新页面**：[[Index]] — 新增关键词映射 + 领域入口
 - **diff 文件**：[[../Diff/20260611-1551-obsidian-ingest.diff]]
 - **备注**：新建 obsidian/ 领域目录；标记为 draft，Claudian/Native MCP 细节待补充
+
+## [2026-06-11] lint | 全量 Wiki 质量审计
+- **范围**：71 个文件（12 MOC + 59 原子笔记 + Index + log）
+- **检查结果**：
+  - ✅ MOC 完整性 — 12/12 领域全部覆盖
+  - ✅ 链接密度 — 59/59 原子笔记出链 ≥ 2
+  - ✅ 孤立页面 — 0 个孤立笔记
+  - ✅ 引用来源 — 全部有效
+  - 🟡 格式规范 — 9 页缺 `source` 字段（含 5 个 Spring 原子笔记 + 4 个 MOC），1 页缺 `tags`
+  - 🟢 别名同步 — 3 处细微不匹配（architecture 领域）
+- **前瞻性建议**：26 个 Raw 文件待摄入；5 个建议新建页面；5 个探索方向
+- **报告**：[[../Report/20260611-1600-lint-report.md]]
