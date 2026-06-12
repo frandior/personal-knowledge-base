@@ -3,7 +3,7 @@
 1. [官网下载](https://obsidian.md/zh/)
 2. 准备一个git仓库，最好是github or gitee，方便手机端拉取。
 3. 创建一个空文件，打开Obsidian指定该文件夹为Vault工作区。
-4. 构建文件结构
+4. 构建文件结构。
 ```
 /
 ├── CLAUDE.md          # 本文件 — LLM 行为规则（Schema）
@@ -60,7 +60,20 @@
 ```
 * Local RESTAPI with MCP：全部操作权限，可以绑定IP，对外提供服务
 ```JSON
-
+{
+  "mcpServers": {
+    "obsidian": {
+      "command": "npx",
+      "args": [
+        "-y", 
+        "mcp-remote",
+        "http://<ip>:<port>/mcp/",
+        "--header",
+        "Authorization: Bearer YOUR_API_KEY"
+      ]
+    }
+  }
+}
 ```
 ### 第三方插件：
 * git：版本控制，同步MacOS/Windows/Android/IOS
