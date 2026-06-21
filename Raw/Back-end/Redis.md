@@ -75,6 +75,29 @@ AUTH <password>
 | `ZINTER`                              | 求交集                                      | SortedSet | ZINTER \<key\> [\<key\>...]                                 |
 | `ZUNION`                              | 求并集                                      | SortedSet | ZUNION \<key\> [\<key\>...]                                 |
 
+### SpringDataRedis
+
+|API|返回值类型|说明|
+|---|---|---|
+|`redisTemplate.opsForValue()`|ValueOperations|操作String类型数据|
+|`redisTemplate.opsForHash()`|HashOperations|操作Hash类型数据|
+|`redisTemplate.opsForList()`|ListOperations|操作List类型数据|
+|`redisTemplate.opsForSet()`|SetOperations|操作Set类型数据|
+|`redisTemplate.opsForZSet()`|ZSetOperations|操作SortedSet类型数据|
+|`redisTemplate`||通用的命令|
+#### RedisTemplate的两种序列化实践方案：
+
+方案一：
+
+1. 自定义RedisTemplate
+2. 修改RedisTemplate的序列化器为GenericJackson2JsonRedisSerializer
+
+方案二：
+
+1. 使用StringRedisTemplate
+2. 定义序列化工具ObjectMapper
+3. 写入Redis时，使用writeValueAsString把对象序列化为JSON
+4. 读取Redis时，适用readValue把读取到的JSON反序列化为对象
 ## GUI
 Windows：[RedisDesktopManager](https://github.com/lework/RedisDesktopManager-Windows/releases)
-MacOS：
+MacOS：[RESP](https://github.com/FuckDoctors/rdm-builder/releases)
