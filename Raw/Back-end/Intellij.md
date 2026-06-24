@@ -82,7 +82,7 @@
 *   Key Promoter X: 快捷键提示
 *   JavaDoc: 方法注释工具
 *   mybatisX：从数据库生成POJO
-
+*   JPA Buddy：数据库逆向生成代码
 # 自定义代码模板
 
 *   后缀补全\:setting => Editor => General => Postfix Completion => Java => + => Java
