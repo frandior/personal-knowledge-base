@@ -18,7 +18,6 @@
   - [1.9 Bean 集合复制](#19-bean-集合复制)
   - [1.10 Bean 编辑与判断](#110-bean-编辑与判断)
   - [1.11 CopyOptions 配置项](#111-copyoptions-配置项)
-  - [1.12 @Alias 注解](#112-alias-注解)
 - [2. StrUtil —— 字符串工具](#2-strutil--字符串工具)
   - [2.1 概述](#21-概述)
   - [2.2 判空方法](#22-判空方法)
@@ -117,13 +116,13 @@ BeanUtil 是 Hutool 中对 JavaBean 内省（Introspection）操作的封装工�
 
 ### 1.8 Bean 属性复制
 
-| 方法 | 说明 |
-|---|---|
-| `copyProperties(Object source, Object target)` | 复制 Bean 属性（默认选项） |
-| `copyProperties(Object source, Object target, boolean ignoreCase)` | 复制 Bean 属性，可选忽略大小写 |
-| `copyProperties(Object source, Object target, String... ignoreProperties)` | 复制 Bean 属性，指定忽略的字段 |
-| `copyProperties(Object source, Object target, CopyOptions copyOptions)` | 复制 Bean 属性，支持 CopyOptions 配置 |
-| `copyProperties(Object source, Class<T> tClass, String... ignoreProperties)` | 创建目标 Class 对象并复制属性，忽略指定字段 |
+| 方法                                                                           | 说明                           |     |
+| ---------------------------------------------------------------------------- | ---------------------------- | --- |
+| `copyProperties(Object source, Object target)`                               | 复制 Bean 属性（默认选项）             |     |
+| `copyProperties(Object source, Object target, boolean ignoreCase)`           | 复制 Bean 属性，可选忽略大小写           |     |
+| `copyProperties(Object source, Object target, String... ignoreProperties)`   | 复制 Bean 属性，指定忽略的字段           |     |
+| `copyProperties(Object source, Object target, CopyOptions copyOptions)`      | 复制 Bean 属性，支持 CopyOptions 配置 |     |
+| `copyProperties(Object source, Class<T> tClass, String... ignoreProperties)` | 创建目标 Class 对象并复制属性，忽略指定字段    |     |
 
 ### 1.9 Bean 集合复制
 
@@ -157,19 +156,6 @@ BeanUtil 是 Hutool 中对 JavaBean 内省（Introspection）操作的封装工�
 | `ignoreProperties` | 忽略的属性列表，不拷贝这些属性值 |
 | `ignoreError` | 是否忽略字段注入错误 |
 
-### 1.12 @Alias 注解
-
-Hutool 5.x 提供了 `@Alias` 自定义注解，可为 Bean 字段设置别名，在注入和读取时支持使用别名映射。
-
-```java
-// 给 Bean 字段设置别名
-public class Person {
-    @Alias("userName")
-    private String name;
-    private int age;
-    // ...getter/setter
-}
-```
 
 ---
 
