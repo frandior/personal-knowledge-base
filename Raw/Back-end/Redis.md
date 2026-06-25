@@ -36,7 +36,7 @@ AUTH <password>
 | `INCR`                                | 整数自增                                     | String    | INCR \<key>                                                 |
 | `INCRBY`                              | 整数增加指定步长，可负数                             | String    | INCRBY \<key> \<increment>                                  |
 | `INCRBYLOAT`                          | 浮点数增加指定步长                                | String    | INCRBYLOAT \<key> \<increment>                              |
-| `SETNX`                               | 新增键值对，key必须不存在                           | String    | SETNX \<key> \<value>                                       |
+| `SETNX`                               | 新增键值对，key必须不存在（常用互斥锁）                    | String    | SETNX \<key> \<value>                                       |
 | `SETEX`                               | 新增键值对并设置时效                               | String    | SETEX \<key> \<seconds> \<value>                            |
 | `HSET`                                | 存， 键 字段 值                                | Hash      | HSET \<key> \<field> \<value>                               |
 | `HGET`                                | 取一个字段或者所有字段值                             | Hash      | HGET \<key> \<field>                                        |
@@ -110,7 +110,7 @@ AUTH <password>
 
 缓存穿透是指客户端请求的数据在缓存中和数据库中都不存在，这样缓存永远不会生效，这些请求都会打到数据库。
 
-常见的解决方案有两种:
+解决方案:
 1. 缓存空对象：null表示不存在，”“表示设置缓存的空值并使用短过期时间。
 2. 布隆过滤器
 
@@ -124,8 +124,11 @@ AUTH <password>
 * 给业务添加多级缓存（j-cache）
 
 ### 缓存击穿
+也叫热点Key问题，就是一个被高并发访问并且缓存重建业务较复杂的key突然失效了，无数的请求访问会在瞬间给数据库带来巨大的冲击。
 
-
+解决方案:
+1. 互斥锁：先请求的线程获取互斥锁，后进的线程等待。
+2. 逻辑过期：在value中存一个过期时间。先进的线程先判断是否过期，是则新开线程并获取互斥锁更新缓存信息，自己则返回过期信息，后进的线程获取互斥锁失败也返回过期信息。
 ## GUI
 Windows：[RedisDesktopManager](https://github.com/lework/RedisDesktopManager-Windows/releases)
 MacOS：[RESP](https://github.com/FuckDoctors/rdm-builder/releases)
