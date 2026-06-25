@@ -105,7 +105,12 @@ AUTH <password>
 2. 高一一致性需求：主动更新，并以超时删除兜底；
 	* 读操作：缓存命中直接返回，未命中则查库并写入缓存，设定超时时间；
 	* 写操作：使用事务先写入数据库，再删缓存，确保原子性；
+### 缓存穿透
 
+缓存穿透是指客户端请求的数据在缓存中和数据库中都不存在，这样缓存永远不会生效，这些请求都会打到数据库。
+常见的解决方案有两种:
+1. 缓存空对象
+2. 布隆过滤器
 ## GUI
 Windows：[RedisDesktopManager](https://github.com/lework/RedisDesktopManager-Windows/releases)
 MacOS：[RESP](https://github.com/FuckDoctors/rdm-builder/releases)
