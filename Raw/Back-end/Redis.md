@@ -109,7 +109,7 @@ AUTH <password>
 
 缓存穿透是指客户端请求的数据在缓存中和数据库中都不存在，这样缓存永远不会生效，这些请求都会打到数据库。
 常见的解决方案有两种:
-1. 缓存空对象
+1. 缓存空对象：null表示不存在，”“表示设置缓存的空值并使用短过期时间。
 2. 布隆过滤器
 ## GUI
 Windows：[RedisDesktopManager](https://github.com/lework/RedisDesktopManager-Windows/releases)
