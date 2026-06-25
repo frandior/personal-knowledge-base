@@ -1,5 +1,5 @@
 [TOC]
-## 结构
+### 结构
 | 类型          | 例子                    | 等级  |
 | ----------- | --------------------- | --- |
 | `String`    | hello world           | 基本  |
@@ -19,7 +19,7 @@ redis-cli -h <IP> -p <port:6379> -a <password>
 redis-cli -h <IP> -p <port:6379>
 AUTH <password>
 ```
-## 命令
+### 命令
 
 > key规范 <项目名>:<业务名>:<类型>:\<ID>
 
@@ -98,6 +98,14 @@ AUTH <password>
 2. 定义序列化工具ObjectMapper
 3. 写入Redis时，使用writeValueAsString把对象序列化为JSON
 4. 读取Redis时，适用readValue把读取到的JSON反序列化为对象
+
+### 缓存更新策略
+
+1. 低一致性需求：redis使用自带的内存回收和超时删除淘汰机制；
+2. 高一一致性需求：主动更新，并以超时删除兜底；
+	* 读操作：缓存命中直接返回，未命中则查库并写入缓存，设定超时时间；
+	* 写操作：使用事务先写入数据库，再删缓存，确保原子性；
+
 ## GUI
 Windows：[RedisDesktopManager](https://github.com/lework/RedisDesktopManager-Windows/releases)
 MacOS：[RESP](https://github.com/FuckDoctors/rdm-builder/releases)
