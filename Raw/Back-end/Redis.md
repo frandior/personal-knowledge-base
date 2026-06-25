@@ -105,12 +105,27 @@ AUTH <password>
 2. 高一一致性需求：主动更新，并以超时删除兜底；
 	* 读操作：缓存命中直接返回，未命中则查库并写入缓存，设定超时时间；
 	* 写操作：使用事务先写入数据库，再删缓存，确保原子性；
+
 ### 缓存穿透
 
 缓存穿透是指客户端请求的数据在缓存中和数据库中都不存在，这样缓存永远不会生效，这些请求都会打到数据库。
+
 常见的解决方案有两种:
 1. 缓存空对象：null表示不存在，”“表示设置缓存的空值并使用短过期时间。
 2. 布隆过滤器
+
+### 缓存雪崩
+
+指在同一时段大量的缓存key同时失效或者Redis服务宕机，导致大量请求到达数据库，带来巨大压力。
+解决方案:
+* 给不同的Key的TTL添加随机值
+* 利用Redis集群提高服务的可用性
+* 给缓存业务添加降级限流策略（Gateway + Sentinel）
+* 给业务添加多级缓存（j-cache）
+
+### 缓存击穿
+
+
 ## GUI
 Windows：[RedisDesktopManager](https://github.com/lework/RedisDesktopManager-Windows/releases)
 MacOS：[RESP](https://github.com/FuckDoctors/rdm-builder/releases)
