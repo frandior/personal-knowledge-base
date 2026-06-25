@@ -77,14 +77,14 @@ AUTH <password>
 
 ### SpringDataRedis
 
-|API|返回值类型|说明|
-|---|---|---|
-|`redisTemplate.opsForValue()`|ValueOperations|操作String类型数据|
-|`redisTemplate.opsForHash()`|HashOperations|操作Hash类型数据|
-|`redisTemplate.opsForList()`|ListOperations|操作List类型数据|
-|`redisTemplate.opsForSet()`|SetOperations|操作Set类型数据|
-|`redisTemplate.opsForZSet()`|ZSetOperations|操作SortedSet类型数据|
-|`redisTemplate`||通用的命令|
+| API                           | 返回值类型           | 说明              |
+| ----------------------------- | --------------- | --------------- |
+| `redisTemplate.opsForValue()` | ValueOperations | 操作String类型数据    |
+| `redisTemplate.opsForHash()`  | HashOperations  | 操作Hash类型数据      |
+| `redisTemplate.opsForList()`  | ListOperations  | 操作List类型数据      |
+| `redisTemplate.opsForSet()`   | SetOperations   | 操作Set类型数据       |
+| `redisTemplate.opsForZSet()`  | ZSetOperations  | 操作SortedSet类型数据 |
+| `redisTemplate`               |                 | 通用的命令           |
 #### RedisTemplate的两种序列化实践方案：
 
 方案一：
