@@ -619,7 +619,11 @@ mybatis-plus:
         logic-not-delete-value: 0
 ```
 
-### 乐观锁
+### 线程安全
+1. 悲观锁：确保线程串行执行；
+2. 乐观锁：在数据更新时判断是否有其他线程对数据做了修改；
+	* 没有修改则自己进行修改；
+	* 有则重试或抛异常；
 
 > 原理：更新操作时需要带上version，MP会自动+1放在set中
 
@@ -628,6 +632,7 @@ mybatis-plus:
 3.  `@Version`指定类中的版本号字段
 4.  更新时先获取数据库中的对象再赋值，然后提交更新
 
-```java
+> CAS法：不在维护version字段，扣减的字段用于查询
+```sql
+set stock = stock - 1 where id = 10 and stock = 1;
 ```
-

@@ -129,6 +129,8 @@ AUTH <password>
 解决方案:
 1. 互斥锁：先请求的线程获取互斥锁，后进的线程等待。
 2. 逻辑过期：在value中存一个过期时间。先进的线程先判断是否过期，是则新开线程并获取互斥锁更新缓存信息，自己则返回过期信息，后进的线程获取互斥锁失败也返回过期信息。
+
+
 ## GUI
 Windows：[RedisDesktopManager](https://github.com/lework/RedisDesktopManager-Windows/releases)
 MacOS：[RESP](https://github.com/FuckDoctors/rdm-builder/releases)
