@@ -67,8 +67,7 @@
 *   自动删除commit信息：settings => Version Control => Commit => Clear initial commit message
 
 *   保存自动格式化：settings => Tools => Actions on Save => Reformat code
-
-
+*   新增服务实例：services -> 右击 -> copy configuration -> modify options -> add VM options -> -Dserver.port=端口号
 
 # 插件
 
