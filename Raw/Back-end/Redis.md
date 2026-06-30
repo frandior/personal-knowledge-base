@@ -146,13 +146,23 @@ AUTH <password>
 
 #### LUA脚本
 > 保证判断线程操作和释放锁操作的一致性
+
+unlock.lua
 ```LUA
 if(redis.call('GET',KEYS[1]) == AGV[1]) then 
 	return redis.call('del',KEYS[1])
 end
 return 0
 ```
-
+使用
+```java
+private static final DefaultRedisScript<Long> UNLOCK_SCRIPT;  
+  
+static {  
+    UNLOCK_SCRIPT = new DefaultRedisScript<>();  
+    UNLOCK_SCRIPT.setLocation(new ClassPathResource("unlock.lua"));  
+}
+```
 ## GUI
 Windows：[RedisDesktopManager](https://github.com/lework/RedisDesktopManager-Windows/releases)
 MacOS：[RESP](https://github.com/FuckDoctors/rdm-builder/releases)
