@@ -143,6 +143,16 @@ AUTH <password>
 * 获取锁：`SET lock thread1 NX EX 10`
 * 释放锁：`DEL key`
 
+
+#### LUA脚本
+> 保证判断线程操作和释放锁操作的一致性
+```LUA
+if(redis.call('GET',KEYS[1]) == AGV[1]) then 
+	return redis.call('del',KEYS[1])
+end
+return 0
+```
+
 ## GUI
 Windows：[RedisDesktopManager](https://github.com/lework/RedisDesktopManager-Windows/releases)
 MacOS：[RESP](https://github.com/FuckDoctors/rdm-builder/releases)
