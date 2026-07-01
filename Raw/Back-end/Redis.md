@@ -183,6 +183,13 @@ stringRedisTemplate.execute(UNLOCK_SCRIPT,Collections.singletonList(KEY),VALUE)
 * 信号量
 * 可过期信号量
 * 闭锁
+
+### 消息队列
+* List消息队列：持久化，有序，只能单通道，移除消息后未处理会数据丢失
+* 发布订阅（PubSub）:不支持持久化，消息堆积有上限，数据丢失
+* Stream消息队列：
+
+
 ## GUI
 Windows：[RedisDesktopManager](https://github.com/lework/RedisDesktopManager-Windows/releases)
 MacOS：[RESP](https://github.com/FuckDoctors/rdm-builder/releases)
