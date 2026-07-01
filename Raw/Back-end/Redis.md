@@ -143,7 +143,6 @@ AUTH <password>
 * 获取锁：`SET lock thread1 NX EX 10`
 * 释放锁：`DEL key`
 
-
 #### LUA脚本
 > 保证判断线程操作和释放锁操作的一致性
 
@@ -168,9 +167,14 @@ stringRedisTemplate.execute(UNLOCK_SCRIPT,Collections.singletonList(KEY),VALUE)
 
 
 ### Redisson
+#### 分布式锁原理：
 
+- **可重入**：利用hash结构记录线程id和重入次数
+- **可重试**：利用信号量和PubSub功能实现等待、唤醒，获取锁失败的重试机制
+- **超时续约**：利用watchDog，每隔一段时间（`releaseTime / 3`），重置超时时间
+#### 锁类型
 * 可重入锁：可多次获取锁并累加值，释放锁得值等于0，否则值减一。
-* 不可重
+* 不可重复
 ## GUI
 Windows：[RedisDesktopManager](https://github.com/lework/RedisDesktopManager-Windows/releases)
 MacOS：[RESP](https://github.com/FuckDoctors/rdm-builder/releases)
