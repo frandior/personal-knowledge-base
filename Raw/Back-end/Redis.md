@@ -174,7 +174,13 @@ stringRedisTemplate.execute(UNLOCK_SCRIPT,Collections.singletonList(KEY),VALUE)
 - **超时续约**：利用watchDog，每隔一段时间（`releaseTime / 3`），重置超时时间
 #### 锁类型
 * 可重入锁：可多次获取锁并累加值，释放锁得值等于0，否则值减一。
-* 不可重复
+* 公平锁
+* 联锁
+* 红锁
+* 读写锁
+* 信号量
+* 可过期信号量
+* 闭锁
 ## GUI
 Windows：[RedisDesktopManager](https://github.com/lework/RedisDesktopManager-Windows/releases)
 MacOS：[RESP](https://github.com/FuckDoctors/rdm-builder/releases)
