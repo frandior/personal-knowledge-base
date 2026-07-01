@@ -162,6 +162,8 @@ static {
     UNLOCK_SCRIPT = new DefaultRedisScript<>();  
     UNLOCK_SCRIPT.setLocation(new ClassPathResource("unlock.lua"));  
 }
+
+stringRedisTemplate.execute(UNLOCK_SCRIPT,Collections.singletonList(KEY),VALUE)
 ```
 ## GUI
 Windows：[RedisDesktopManager](https://github.com/lework/RedisDesktopManager-Windows/releases)
