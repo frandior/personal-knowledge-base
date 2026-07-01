@@ -190,8 +190,14 @@ stringRedisTemplate.execute(UNLOCK_SCRIPT,Collections.singletonList(KEY),VALUE)
 * Stream消息队列：可回溯，一对多，阻塞，可能漏读
 	* XREADGRUOUP： 无漏读风险，有消息确认机制
 ```java
+XADD key [NOMKSTREAM] [LIMIT count] *|ID field value ...
+//发送消息 NOMKSTREAM：不自动创建，count：队列长度，*：自动创建
+
+XREAD [COUNT count] [BLOCK milliseconds] STREAMS key key [key...] ID [ID...]
+// count：查询最大数量，BLOCK milliseconds：无消息时最长等待时间，NOACK：自动确认，STREAMS key：队列名，ID:0第一个消息，$最后一个消息
+
 XGROUP CREATE key groupName ID[0|$] [MKSTREAM]
-//key:队列名称，groupName:组名，0:第一个消息，$：最后一个消息，MKSTREAM：自动创建队列
+//key:队列名称，groupName:组名，ID：0第一个消息，$最后一个消息，MKSTREAM：自动创建队列
 
 XGROUP DESTORY key groupName
 // 删除指定消费组
