@@ -173,9 +173,10 @@ stringRedisTemplate.execute(UNLOCK_SCRIPT,Collections.singletonList(KEY),VALUE)
 - **可重试**：利用信号量和PubSub功能实现等待、唤醒，获取锁失败的重试机制
 - **超时续约**：利用watchDog，每隔一段时间（`releaseTime / 3`），重置超时时间
 #### 锁类型
+* 不可重入锁
 * 可重入锁：可多次获取锁并累加值，释放锁得值等于0，否则值减一。
-* 公平锁
-* 联锁
+* 公平锁：可重入锁的一种，按顺序获取锁。
+* 联锁：多个redis服务组成的，所有节点成功才算成功
 * 红锁
 * 读写锁
 * 信号量
