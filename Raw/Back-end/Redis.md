@@ -187,7 +187,30 @@ stringRedisTemplate.execute(UNLOCK_SCRIPT,Collections.singletonList(KEY),VALUE)
 ### 消息队列
 * List消息队列：持久化，有序，只能单通道，移除消息后未处理会数据丢失
 * 发布订阅（PubSub）：一对多，不支持持久化，消息堆积有上限，数据丢失
-* Stream消息队列：可回溯，一对多，阻塞
+* Stream消息队列：可回溯，一对多，阻塞，可能漏读
+	* XREADGRUOUP： 无漏读风险，有消息确认机制
+```java
+XGROUP CREATE key groupName ID[0|$] [MKSTREAM]
+//key:队列名称，groupName:组名，0:第一个消息，$：最后一个消息，MKSTREAM：自动创建队列
+
+XGROUP DESTORY key groupName
+// 删除指定消费组
+
+XGROUP CREATECONSUMER key groupName consumerName
+// 添加消费者到指定消费组
+
+XGROUP DELCONSUMER key groupName consumerName
+// 删除消费组中的消费者
+
+XREADGROUP GROUP group consumer [COUNT count] [BLOCK milliseconds] [NOACK] STREAMS key [key...] ID [ID...] 
+// group：消费组名，consumer：消费者名，count：查询最大数量，BLOCK milliseconds：无消息时最长等待时间，NOACK：自动确认，STREAMS key：指定队列名称，ID：">"下个未消费消息 | 0 pengding-list第一个消息
+
+XACK key group ID
+// 确认消息
+
+XPENDING key group min max count
+// 读取pending-list
+```
 
 
 ## GUI
