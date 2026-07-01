@@ -169,7 +169,8 @@ stringRedisTemplate.execute(UNLOCK_SCRIPT,Collections.singletonList(KEY),VALUE)
 
 ### Redisson
 
-
+* 可重入锁：可多次获取锁并累加值，释放锁得值等于0，否则值减一。
+* 不可重
 ## GUI
 Windows：[RedisDesktopManager](https://github.com/lework/RedisDesktopManager-Windows/releases)
 MacOS：[RESP](https://github.com/FuckDoctors/rdm-builder/releases)
