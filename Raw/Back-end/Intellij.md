@@ -38,6 +38,7 @@
 
 # 配置
 
+*  项目预设：File → New Projects Setup → Settings for New Projects
 *   serializable 自动生成和锁定本号：settings => Editor => Inspections => serializable class without 'serialVersionUID' & Transient field is not initialized on deserialization
 
 *   提示不区分大小写：settings => Editor => General => Code Completion => 取消 Match case
@@ -81,6 +82,7 @@
 *   Key Promoter X: 快捷键提示
 *   JavaDoc: 方法注释工具
 *   mybatisX：从数据库生成POJO
+*   apifox: 文档助手
 # 自定义代码模板
 
 *   后缀补全\:setting => Editor => General => Postfix Completion => Java => + => Java
