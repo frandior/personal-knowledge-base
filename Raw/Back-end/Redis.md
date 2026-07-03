@@ -218,7 +218,7 @@ XPENDING key group min max count
 // 读取pending-list
 ```
 
-### GEO数据结构
+### GEO
 
 | 命令             | 举例                                                                                                 | 说明                                            |
 | -------------- | -------------------------------------------------------------------------------------------------- | --------------------------------------------- |
@@ -229,7 +229,17 @@ XPENDING key group min max count
 | GEOSEARCH      | GEOSEARCH \<key\> FROMLONLAT \<longitude\> \<latitude\> BYRADIUS \<radiusValue\> \<unit\> WITHDIST | 指定范围（圆形或矩形）内搜索member，并按距离排序                   |
 | GEOSEARCHSTORE |                                                                                                    | 同上，但结果存储到指定key                                |
 
+### BITMAP
 
+| 命令          | 举例                                 | 说明                         |
+| ----------- | ---------------------------------- | -------------------------- |
+| SETBIT      | SETBIT \<key> \<offset> \<value>   | 向指定位置插入0或1                 |
+| GETBIT      | GETBIT \<key> \<offset>            | 获取指定位置的bit值                |
+| BITCOUNT    | BITCOUNT \<key>                    | 统计BitMap中值为1的bit位数         |
+| BITFIRLD    | BITFIRLD \<key> \[GET TYPE offset] | 操作（增改查）BitMap中bit数组中指定位置的值 |
+| BITFIRLD_RO |                                    | 获取BitMap中bit数组，返回十进制       |
+| BITOP       |                                    | 多个BitMap做位运算               |
+| BITPOS      | BITPOS \<key> \<value>             | 查找bit数组中指定范围内第一个0或1出现的位置   |
 
 ## GUI
 Windows：[RedisDesktopManager](https://github.com/lework/RedisDesktopManager-Windows/releases)
