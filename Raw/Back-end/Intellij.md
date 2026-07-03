@@ -34,7 +34,7 @@
 *   全局搜索：ctrl + shift + F
 *   格式化代码：ctrl + alt + L
 *   多行注释：ctrl + shift + /
-
+*   方法注释：/ + * + * + Enter
 
 # 配置
 

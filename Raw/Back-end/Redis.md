@@ -240,6 +240,14 @@ XPENDING key group min max count
 | BITFIRLD_RO |                                    | 获取BitMap中bit数组，返回十进制       |
 | BITOP       |                                    | 多个BitMap做位运算               |
 | BITPOS      | BITPOS \<key> \<value>             | 查找bit数组中指定范围内第一个0或1出现的位置   |
+### HLL
+> 类似SET，内存占用小，但有测量误差，约0.81%。
+
+| 命令      | 举例                        | 说明  |
+| ------- | ------------------------- | --- |
+| PFADD   | PFADD \<key> \<value> ... | 插入  |
+| PFCOUNT | PFCOUNT \<key>            | 统计  |
+| PFMERGE |                           |     |
 
 ## GUI
 Windows：[RedisDesktopManager](https://github.com/lework/RedisDesktopManager-Windows/releases)
