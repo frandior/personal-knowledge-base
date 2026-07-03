@@ -241,7 +241,7 @@ XPENDING key group min max count
 | BITOP       |                                    | 多个BitMap做位运算               |
 | BITPOS      | BITPOS \<key> \<value>             | 查找bit数组中指定范围内第一个0或1出现的位置   |
 ### HLL
-> 类似SET，内存占用小，但有测量误差，约0.81%。
+> 类似SET，内存占用小，但有测量误差，不到1%。
 
 | 命令      | 举例                        | 说明  |
 | ------- | ------------------------- | --- |
