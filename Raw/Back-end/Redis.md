@@ -218,6 +218,18 @@ XPENDING key group min max count
 // 读取pending-list
 ```
 
+### GEO数据结构
+
+| 命令             | 说明                                            |
+| -------------- | --------------------------------------------- |
+| GEOADD         | 添加地理信息，包含经度（longitude）、纬度（latitude）、值（member） |
+| GEODIST        | 计算两点间距离                                       |
+| GEOHASH        | 指定member坐标转为hash字符串                           |
+| GEOPOS         | 返回member坐标                                    |
+| GEOSEARCH      | 指定范围（圆形或矩形）内搜索member，并按距离排序                   |
+| GEOSEARCHSTORE | 同上，但结果存储到指定key                                |
+
+
 
 ## GUI
 Windows：[RedisDesktopManager](https://github.com/lework/RedisDesktopManager-Windows/releases)
