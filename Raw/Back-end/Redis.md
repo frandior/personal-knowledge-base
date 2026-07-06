@@ -249,6 +249,13 @@ XPENDING key group min max count
 | PFCOUNT | PFCOUNT \<key>            | 统计  |
 | PFMERGE |                           |     |
 
+## 部署
+
+#### RDB
+> 停机立即触发，平时可配置触发规则(多少秒至少触发多少次)
+```txt
+save <seconds> <times>
+```
 ## GUI
 Windows：[RedisDesktopManager](https://github.com/lework/RedisDesktopManager-Windows/releases)
 MacOS：[RESP](https://github.com/FuckDoctors/rdm-builder/releases)
