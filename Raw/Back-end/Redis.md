@@ -267,6 +267,13 @@ appendfilename "appendonly.aof"
 # 写完命令放缓冲区，每秒去取出后写道AOF文件
 appendsync everysec
 ```
+* bgrewriteaof：多次同一个key的操作，保留最后一个。
+```txt
+# 与上次相比文件体积增长100%
+auto-aof-rewrite-percentage 100
+# 触发重写的最小体积 
+auto-aof-rewrite-min-size 64mb 
+```
 
 ## GUI
 Windows：[RedisDesktopManager](https://github.com/lework/RedisDesktopManager-Windows/releases)
