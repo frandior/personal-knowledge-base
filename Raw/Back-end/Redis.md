@@ -14,10 +14,13 @@
 
 ### 登录
 ```bash
+## 带账号密码
 redis-cli -h <IP> -p <port:6379> -a <password>
-// or
+## 分开输入
 redis-cli -h <IP> -p <port:6379>
 AUTH <password>
+## 集群模式
+redis-cli -c <IP> -p <port:6379>
 ```
 ### 命令
 
@@ -283,7 +286,7 @@ auto-aof-rewrite-min-size 64mb
 ### 主从模式
 > 5.0之前使用slaveof，之后是replicaof
 * 临时
-``` linux
+``` redis
 # 从节点
 slaveof <masterip> <masterport>
 ```
@@ -292,8 +295,134 @@ slaveof <masterip> <masterport>
 slaveof <masterip> <masterport>
 ```
 * 查看当前节点状态
-```linux
+```redis
 INFO replication
+```
+#### 全量同步流程
+* slave节点请求增量同步；
+* mater节点判断replid是不一致的，拒绝增量同步；
+* master节点将完整内存数据生成RDB，发送到slave；
+* slave节点清空本地数据，加载RDB；
+* maste节点r将RDB期间的命令记录在repl_baklog中，并持续将log中的命令发送给slave；
+* slave节点接收到命令，保持与master同步；
+#### 增量同步
+> repl_baklog有大小限制，超出会覆盖最早的数据
+* slave节点请求增量同步；
+* mater节点判断replid是一致的，准备增量同步；
+* master节点从repl_baklog获取记录的offset后的数据并发送给slave节点；
+* slave节点接收到命令，保持与master同步；
+#### 哨兵（Sentinel）
+> 监控master节点，master宕机后或将一个slave提升为master，故障恢复后也是以新的master为主节点，并通知其他slave节点。
+
+* 多个sentinel实例ping redis实例，超出阈值的响应超时则判定服务下线；
+* 根据响应时间阈值筛选合格slave节点，再查slave-priority和offset，最后比ID；
+
+```txt
+# sentinel.conf
+port <port>
+sentinel announce-ip <ip>
+sentinel monitor <自定义主节点名称> <masterip> <masterport> <判定下线的阈值>
+sentinel down-after-milliseconds  <自定义主节点名称> <响应毫秒数阈值>
+sentinel failover-timeout <自定义主节点名称> <主节点转移的超时毫秒数>
+dir "<工作路径>"
+```
+```linux
+# 启动
+redis-sentinel <路径>/sentinel.conf
+```
+```yaml
+spring:
+	redis:
+		sentinel:
+			master: <自定义名称>
+			nodes: 
+				- <ip>:<port>
+				- <ip>:<port>
+				- <ip>:<port>
+```
+ReadFrom:
+* MASTER：从master读；
+* MASTER_PREFERRED：优先master，其次replica；
+* REPLICA：从replica读；
+* REPLICA_PREFERRED：优先replica，其次master；
+```java
+# Application.java
+@SpringBootApplication
+public class Application {
+	public static void main(String[] args) {
+		SpringApplication.run(RedisDemoApplication.class, args);
+	}
+	@Bean
+	public LettuceclientconfigurationBuildercustomizer clientConfigurationBuildercustomizer (){
+		return  clientConfigurationBuilder -> clientConfigurationBuilder. readFrom(ReadFrom.REPLICA_PREFERRED);
+	}
+}
+```
+### 分片集群
+
+```txt
+# redis.config
+
+port <port>
+#开启集群功能
+cluster-enabled yes
+#集群的配置文件名称，不需要我们创建，由redis自己维护
+cluster-config-file <path>/nodes.conf
+#节点心跳失败的超时时间
+cluster-node-timeout 5000
+#持久化文件存放目录
+dir <path>
+#绑定地址
+bind 0.0.0.0
+#让redis后台运行
+daemonize yes
+#注册的实例ip
+replica-announce-ip <ip>
+#保护模式
+protected-mode no
+#数据库数量
+databases 1
+#日志
+logfile <path>/run.log
+```
+```linux
+# 启动集群  主从配置数:1表示1比1 
+redis-cli --cluster create --cluster-replicas <主从配置数> <ip>:<port> <ip>:<port> ...
+```
+```linux
+# 添加主节点
+redis-cli --cluster add-node <ip>:<port> <存在的ip>:<存在的port>
+# 添加从节点
+redis-cli --cluster add-node <ip>:<port> <存在的ip>:<存在的port> --cluster-slave --cluster-master-id <主节点id>
+```
+```yaml
+spring:
+	redis:
+		cluster:
+			nodes: 
+				- <ip>:<port>
+				- <ip>:<port>
+				- <ip>:<port>
+```
+#### 散列插槽
+> redis会平均分配16383格插槽（hash slot）,会根据key的有效部分计算插槽值，从而分配存放节点。
+
+*  无{}，整个key是有效部分
+```redis
+set num 123
+```
+* 有{}且包含至少一个字符，{}中的字符为有效部分
+```redis
+set {num}value 123
+```
+```linux
+# 分配插槽
+redis-cli --cluster reshard
+```
+#### 手动故障转移
+
+```redis
+CLUSTER FAILOVER
 ```
 ## GUI
 Windows：[RedisDesktopManager](https://github.com/lework/RedisDesktopManager-Windows/releases)
