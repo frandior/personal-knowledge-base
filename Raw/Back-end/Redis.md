@@ -281,7 +281,20 @@ auto-aof-rewrite-percentage 100
 auto-aof-rewrite-min-size 64mb 
 ```
 ### 主从模式
-
+> 5.0之前使用slaveof，之后是replicaof
+* 临时
+``` linux
+# 从节点
+slaveof <masterip> <masterport>
+```
+* 永久 redis.cofig
+```txt
+slaveof <masterip> <masterport>
+```
+* 查看当前节点状态
+```linux
+INFO replication
+```
 ## GUI
 Windows：[RedisDesktopManager](https://github.com/lework/RedisDesktopManager-Windows/releases)
 MacOS：[RESP](https://github.com/FuckDoctors/rdm-builder/releases)
