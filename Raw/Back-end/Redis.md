@@ -251,6 +251,7 @@ XPENDING key group min max count
 
 ## 部署
 
+### 存储方式
 #### RDB
 > 数据写入磁盘
 ```txt
@@ -279,6 +280,7 @@ auto-aof-rewrite-percentage 100
 # 触发重写的最小体积 
 auto-aof-rewrite-min-size 64mb 
 ```
+### 主从模式
 
 ## GUI
 Windows：[RedisDesktopManager](https://github.com/lework/RedisDesktopManager-Windows/releases)
