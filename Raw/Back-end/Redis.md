@@ -254,15 +254,20 @@ XPENDING key group min max count
 #### RDB
 > 数据写入磁盘
 ```txt
+# 关闭
+save ""
+# 多少秒至少触发多少次
 save <seconds> <times>
 ```
 * 停机立即触发
-* 可配置触发规则(多少秒至少触发多少次)
+* 可配置触发规则
 * 两次RDB之间有可能导致数据丢失
 #### AOF
 > 命令追加日志
 ```txt
+# 打开
 appendonly yes
+# 配置文件名称
 appendfilename "appendonly.aof"
 # 写完命令放缓冲区，每秒去取出后写道AOF文件
 appendsync everysec
