@@ -158,78 +158,18 @@ http {
 }
 ```
 
-common.lua
 
+## 编写脚本
+### 获取参数
+| 参数格式     | 参数示例           | 参数解析代码示例                                                                                                                                |
+| -------- | -------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| 路径占位符    | `/item/1001`   | 正则表达式匹配:<br>`location ~ /item/(\d+) {content_by_lua_file lua/example.lua;}`<br>匹配到的参数会存入Nginx.var数组中，可以用角标获取<br>`local id = ngx.var[1]` |
+| 请求头      | `id: 1001`     | 获取请求头，返回值是table类型<br>`local headers = ngx.req.get_headers()`                                                                            |
+| Get请求参数  | `?id=1001`     | 获取GET请求参数，返回值是table类型<br>`local getParams = ngx.req.get_uri_args()`                                                                     |
+| Post表单参数 | `id=1001`      | 读取请求体<br>`ngx.req.read_body()`<br>获取POST表单参数，返回值是table类型<br>`local postParams = ngx.req.get_post_args()`                                |
+| JSON参数   | `{"id": 1001}` | 读取请求体<br>`ngx.req.read_body()`<br>获取body中的json参数，返回值是string类型<br>`local jsonBody = ngx.req.get_body_data()`                             |
 ```lua
--- 封装函数，发送http请求，并解析响应
-local function read_http(path, params)
-    local resp = ngx.location.capture(path,{
-        method = ngx.HTTP_GET,
-        args = params,
-    })
-    if not resp then
-        -- 记录错误信息，返回404
-        ngx.log(ngx.ERR, "http not found, path: ", path , ", args: ", args)
-        ngx.exit(404)
-    end
-    return resp.body
-end
--- 将方法导出
-local _M = {  
-    read_http = read_http
-}  
-return _M
+-- example.lua
+local id = ngx.var[1]
+ngx.say('{"code": 0,"message": "0","ttl": 1,"data": {"id": '..id..',"attribute": 2,"mtime": 1759238062,"tag": null,"special": 0}}')
 ```
-
-
-
-释放Redis连接API：
-
-```lua
--- 关闭redis连接的工具方法，其实是放入连接池
-local function close_redis(red)
-    local pool_max_idle_time = 10000 -- 连接的空闲时间，单位是毫秒
-    local pool_size = 100 --连接池大小
-    local ok, err = red:set_keepalive(pool_max_idle_time, pool_size)
-    if not ok then
-        ngx.log(ngx.ERR, "放入redis连接池失败: ", err)
-    end
-end
-```
-
-读取Redis数据的API：
-
-```lua
--- 查询redis的方法 ip和port是redis地址，key是查询的key
-local function read_redis(ip, port, key)
-    -- 获取一个连接
-    local ok, err = red:connect(ip, port)
-    if not ok then
-        ngx.log(ngx.ERR, "连接redis失败 : ", err)
-        return nil
-    end
-    -- 查询redis
-    local resp, err = red:get(key)
-    -- 查询失败处理
-    if not resp then
-        ngx.log(ngx.ERR, "查询Redis失败: ", err, ", key = " , key)
-    end
-    --得到的数据为空处理
-    if resp == ngx.null then
-        resp = nil
-        ngx.log(ngx.ERR, "查询Redis数据为空, key = ", key)
-    end
-    close_redis(red)
-    return resp
-end
-```
-
-
-
-开启共享词典：
-
-```nginx
-# 共享字典，也就是本地缓存，名称叫做：item_cache，大小150m
-lua_shared_dict item_cache 150m; 
-```
-
