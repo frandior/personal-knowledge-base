@@ -110,7 +110,6 @@ nginx -s stop
 # 3.使用
 
 加载OpenResty的lua模块：
-
 ```nginx
 #lua 模块
 lua_package_path "/usr/local/openresty/lualib/?.lua;;";
@@ -119,8 +118,15 @@ lua_package_cpath "/usr/local/openresty/lualib/?.so;;";
 ```
 
 配置代理的脚本文件
-`default_type application/json;`
-`content_by_lua_file lua/example.lua;`
+```nginx
+default_type application/json;
+content_by_lua_file lua/example.lua;
+```
+
+配置共享词典
+```nginx
+lua_shared_dict item_cache 150m;
+```
 
 ```nginx
 http {
@@ -133,7 +139,8 @@ http {
     lua_package_path "/usr/local/openresty/lualib/?.lua;;";
     #c模块
     lua_package_cpath "/usr/local/openresty/lualib/?.so;;";
-    
+    # 共享字典，也就是本地缓存，大小150m
+	lua_shared_dict item_cache 150m; 
     # 负载均衡 请求会被hash算法过滤指定访问地址
     upstream tomcat-cluster {
 	    hash $request_uri;
@@ -181,9 +188,13 @@ http {
 | JSON参数   | `{"id": 1001}` | 读取请求体<br>`ngx.req.read_body()`<br>获取body中的json参数，返回值是string类型<br>`local jsonBody = ngx.req.get_body_data()`                             |
 
 ### 封装工具
-
+> ”resty.redis“ 是OpenResty提供的redis访问工具
 ```lua
--- 封装函数request.lua，发送http请求，并解析响应
+local redis = require("resty.redis")
+local red = redis:new()
+red:set_timeout(1000:1000:1000)
+
+-- 封装函数util.lua，发送http请求，并解析响应
 local function read_http(path, params)
     local resp = ngx.location.capture(path,{
         method = ngx.HTTP_GET,
@@ -196,23 +207,77 @@ local function read_http(path, params)
     end
     return resp.body
 end
+
+-- 关闭redis连接的工具方法，其实是放入连接池
+local function close_redis(red)
+    local pool_max_idle_time = 10000 -- 连接的空闲时间，单位是毫秒
+    local pool_size = 100 --连接池大小
+    local ok, err = red:set_keepalive(pool_max_idle_time, pool_size)
+    if not ok then
+        ngx.log(ngx.ERR, "放入redis连接池失败: ", err)
+    end
+end
+
+-- 查询redis的方法 ip和port是redis地址，key是查询的key
+local function read_redis(ip, port, key)
+    -- 获取一个连接
+    local ok, err = red:connect(ip, port)
+    if not ok then
+        ngx.log(ngx.ERR, "连接redis失败 : ", err)
+        return nil
+    end
+    -- 查询redis
+    local resp, err = red:get(key)
+    -- 查询失败处理
+    if not resp then
+        ngx.log(ngx.ERR, "查询Redis失败: ", err, ", key = " , key)
+    end
+    --得到的数据为空处理
+    if resp == ngx.null then
+        resp = nil
+        ngx.log(ngx.ERR, "查询Redis数据为空, key = ", key)
+    end
+    close_redis(red)
+    return resp
+end
+
 -- 将方法导出
 local _M = {  
     read_http = read_http
+    read_redis = read_redis
 }  
 return _M
 ```
 
 ```lua
 -- example.lua
-local request = require('request')
+local util = require('util')
 -- 解析工具
 local cjson = require('cjson')
+-- 导入共享词典
+local item_cache = ngx.shared.item_cache
 
-local read_http = request.read_http
+local read_redis = util.read_redis
+local read_http = util.read_http
 local id = ngx.var[1]
-local itemJSON = read_http("/path"..id,nil)
-local stockJSON =  read_http("/stock"..id,nil)
+
+-- 封装查询函数
+function read_data(key, expire, path, params)
+	local value = item_cache:get(key)
+	if not value then
+		ngx.log(ngx.ERR, "本地缓存查询失败，尝试查询redis:key:", key)
+		value = read_redis("127.0.0.1", 6379, key)
+		if not value then
+			ngx.log(ngx.ERR, "redis查询失败，尝试查询http:key:", key)
+			value = read_http(path, params)
+		end
+	end
+	item_cache:set(key,value,expire)
+	return resp
+end
+
+local itemJSON = read_data("item:id:"..id, 1800, "/item"..id, nil)
+local stockJSON =  read_data("stock:id:"..id, 60, "/stock"..id, nil)
 --json转table
 local item = cjson.decode(itemJSON)
 local stock = cjson.decode(stockJSON)
@@ -221,4 +286,3 @@ item.stock = stock.stock
 
 ngx.say(cjson.encode(item))
 ```
-

@@ -708,12 +708,14 @@ Cache<String,String> cache = Caffeine.newBuilder().build();
 cache.put(<key>,<value>);
 
 // 取数据 没有则返回null
-String <value> = getIfPresent(<key>);
+String <value> = cache.getIfPresent(<key>);
 
 // 取数据 没有则查询数据库
 String <value> = cache.get(<key>,key->{
 	//todo
 })
+// 删数据
+cache.invalidate(<key>);
 ```
 > 驱逐策略：当缓存元素过期时，会等到一次读或写操作后，或者在空闲时间完成对失效数据的驱逐
 *  设置缓存数量上限

@@ -459,6 +459,18 @@ public class RedisHandler implements InitializingBean {
 		}
 	}
 	
+	public void saveItem(Item item){
+		try {
+			String json = MAPPER.writevalueAsString(item);
+			stringRedisTemplate.opsForValue().set("item:id:" + item.getId(), json);
+		} catch (JsonProcessingException e) {
+			throw new RuntimeException(e);
+		}
+	}
+		
+	public void deleteItemById(Long id) {
+		stringRedisTemplate.delete( key: "item:id:" + id);
+	}
 }
 ```
 
