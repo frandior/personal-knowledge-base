@@ -424,6 +424,35 @@ redis-cli --cluster reshard
 ```redis
 CLUSTER FAILOVER
 ```
+
+### 多级缓存
+#### Caffeine
+```java
+Cache<String,String> cache = Caffeine.newBuilder().build();
+// 存数据
+cache.put(<key>,<value>);
+
+// 取数据 没有则返回null
+String <value> = getIfPresent(<key>);
+
+// 取数据 没有则查询数据库
+String <value> = cache.get(<key>,key->{
+	//todo
+})
+```
+> 驱逐策略：当缓存元素过期时，会等到一次读或写操作后，或者在空闲时间完成对失效数据的驱逐
+*  设置缓存数量上限
+```java
+// 只能存 n 条
+Cache<String,String> cache = Caffeine.newBuilder().maximumSize(<n>).build();
+```
+*  设置缓存有效时间
+```java
+Cache<String,String> cache = Caffeine.newBuilder().expireAfterWrite(Duration.ofSeconds(<秒数>)).build();
+```
+
+
+
 ## GUI
 Windows：[RedisDesktopManager](https://github.com/lework/RedisDesktopManager-Windows/releases)
 MacOS：[RESP](https://github.com/FuckDoctors/rdm-builder/releases)
