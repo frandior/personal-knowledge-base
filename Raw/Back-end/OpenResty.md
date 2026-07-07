@@ -120,7 +120,7 @@ lua_package_cpath "/usr/local/openresty/lualib/?.so;;";
 
 配置代理的脚本文件
 `default_type application/json;`
-`content_by_lua_file lua/item.lua;`
+`content_by_lua_file lua/example.lua;`
 
 ```nginx
 http {
@@ -134,15 +134,26 @@ http {
     #c模块
     lua_package_cpath "/usr/local/openresty/lualib/?.so;;";
     
+    # 负载均衡 请求会被hash算法过滤指定访问地址
+    upstream tomcat-cluster {
+	    hash $request_uri;
+	    server <ip>:<port>;
+	    server <ip>:<port>;
+    }
+    
     server {
         listen       8081;
         server_name  localhost;
-
-        location /api/item {
+		
+		location /path {
+            proxy_pass http://<ip>:<port>
+        }
+		
+        location /api/path {
             # 默认的响应类型
             default_type application/json;
             # 响应结果由lua/item.lua文件来决定
-            content_by_lua_file lua/item.lua;
+            content_by_lua_file lua/example.lua;
         }
 
         location / {
@@ -168,8 +179,46 @@ http {
 | Get请求参数  | `?id=1001`     | 获取GET请求参数，返回值是table类型<br>`local getParams = ngx.req.get_uri_args()`                                                                     |
 | Post表单参数 | `id=1001`      | 读取请求体<br>`ngx.req.read_body()`<br>获取POST表单参数，返回值是table类型<br>`local postParams = ngx.req.get_post_args()`                                |
 | JSON参数   | `{"id": 1001}` | 读取请求体<br>`ngx.req.read_body()`<br>获取body中的json参数，返回值是string类型<br>`local jsonBody = ngx.req.get_body_data()`                             |
+
+### 封装工具
+
+```lua
+-- 封装函数request.lua，发送http请求，并解析响应
+local function read_http(path, params)
+    local resp = ngx.location.capture(path,{
+        method = ngx.HTTP_GET,
+        args = params,
+    })
+    if not resp then
+        -- 记录错误信息，返回404
+        ngx.log(ngx.ERR, "http not found, path: ", path , ", args: ", args)
+        ngx.exit(404)
+    end
+    return resp.body
+end
+-- 将方法导出
+local _M = {  
+    read_http = read_http
+}  
+return _M
+```
+
 ```lua
 -- example.lua
+local request = require('request')
+-- 解析工具
+local cjson = require('cjson')
+
+local read_http = request.read_http
 local id = ngx.var[1]
-ngx.say('{"code": 0,"message": "0","ttl": 1,"data": {"id": '..id..',"attribute": 2,"mtime": 1759238062,"tag": null,"special": 0}}')
+local itemJSON = read_http("/path"..id,nil)
+local stockJSON =  read_http("/stock"..id,nil)
+--json转table
+local item = cjson.decode(itemJSON)
+local stock = cjson.decode(stockJSON)
+
+item.stock = stock.stock
+
+ngx.say(cjson.encode(item))
 ```
+

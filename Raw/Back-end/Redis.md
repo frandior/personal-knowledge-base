@@ -425,30 +425,41 @@ redis-cli --cluster reshard
 CLUSTER FAILOVER
 ```
 
-### 多级缓存
-#### Caffeine
+### 冷启动
+#### 配置
 ```java
-Cache<String,String> cache = Caffeine.newBuilder().build();
-// 存数据
-cache.put(<key>,<value>);
+// Config/RedisHandler.java
 
-// 取数据 没有则返回null
-String <value> = getIfPresent(<key>);
-
-// 取数据 没有则查询数据库
-String <value> = cache.get(<key>,key->{
-	//todo
-})
-```
-> 驱逐策略：当缓存元素过期时，会等到一次读或写操作后，或者在空闲时间完成对失效数据的驱逐
-*  设置缓存数量上限
-```java
-// 只能存 n 条
-Cache<String,String> cache = Caffeine.newBuilder().maximumSize(<n>).build();
-```
-*  设置缓存有效时间
-```java
-Cache<String,String> cache = Caffeine.newBuilder().expireAfterWrite(Duration.ofSeconds(<秒数>)).build();
+@Component
+public class RedisHandler implements InitializingBean {
+	@Autowired
+	private StringRedisTemplate stringRedisTemplate;
+	
+	@Autowired
+	private ItemService itemService;
+	
+	@Autowired
+	private StockService stockService;
+	
+	private static final ObjectMapper MAPPER = new ObjectMapper();
+	
+	@Override
+	public void afterPropertiesSet() throws Exception {
+		
+		List<Item> itemList = itemService.List();
+		for(Item item : itemList){
+			String json = MAPPER.writeValueAsString(item);
+			stringRedisTemplate.opsForValue().set("item:id:" + item.getId(),json)
+		}
+	
+		List<Stock> stockList = stockService.List();
+		for(Stock stock : stockList){
+			String json = MAPPER.writeValueAsString(stock);
+			stringRedisTemplate.opsForValue().set("stock:id:" + stock.getId(),json)
+		}
+	}
+	
+}
 ```
 
 

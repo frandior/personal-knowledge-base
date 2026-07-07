@@ -636,8 +636,7 @@ class SpringbootRedisApplicationTests {
 ```
 
 ## 缓存
-
-> @Cachable 存和取
+### @Cachable
 
 ```pom.xml
 <dependency>
@@ -702,6 +701,47 @@ public class AccountServiceImpl extends ServiceImpl<AccountDao, Account> impleme
 }
 ```
 
+### Caffeine
+```java
+Cache<String,String> cache = Caffeine.newBuilder().build();
+// 存数据
+cache.put(<key>,<value>);
+
+// 取数据 没有则返回null
+String <value> = getIfPresent(<key>);
+
+// 取数据 没有则查询数据库
+String <value> = cache.get(<key>,key->{
+	//todo
+})
+```
+> 驱逐策略：当缓存元素过期时，会等到一次读或写操作后，或者在空闲时间完成对失效数据的驱逐
+*  设置缓存数量上限
+```java
+// 只能存 n 条
+Cache<String,String> cache = Caffeine.newBuilder().maximumSize(<n>).build();
+```
+*  设置缓存有效时间
+```java
+Cache<String,String> cache = Caffeine.newBuilder().expireAfterWrite(Duration.ofSeconds(<秒数>)).build();
+```
+*  配置文件
+
+```java
+// Config/CaffeineConfig
+
+@Configuration
+public class CaffeineConfig{
+	@Bean
+	public Cache<long,Item> itemCache(){
+		return Caffeine.newBuilder().initialCapacity(100).maximumSize(10_000).build();
+	}
+	@Bean
+	public Cache<long,Stock> stockCache(){
+		return Caffeine.newBuilder().initialCapacity(100).maximumSize(10_000).build();
+	}
+}
+```
 ### ehcache
 
 ```xml
@@ -915,8 +955,7 @@ public class SMStServiceImpl extends ServiceImpl<SMSDao, SMS> implements SMSServ
 
 *   开启定时任务
 
-
-
+```
     <!--com.hd.SpringBootApplication>
     @SpringBootApplication
     //开启定时任务
@@ -926,6 +965,7 @@ public class SMStServiceImpl extends ServiceImpl<SMSDao, SMS> implements SMSServ
             SpringApplication.run(SpringBootApplication.class,args);
         }
     }
+```
 
 *   配置执行周期 "秒 分 时 天 月 周 年"
 
