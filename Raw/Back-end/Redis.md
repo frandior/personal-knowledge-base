@@ -502,6 +502,23 @@ scan cursor [key匹配规则] [每次扫描的数量] [key类型]
 ```redis
 unlink <key>
 ```
+#### 拆分
+* 设置zipList阈值为1000
+```redis
+config set hash-max-ziplist-entries 1000
+```
+* 针对id进行%，目标是每条key只存1000个
+
+| KEY     | FIELD  | VALUE    |
+| ------- | ------ | -------- |
+| key:0   | id:000 | value000 |
+|         | id:001 | value001 |
+|         | ...    | ...      |
+|         | id:999 | value999 |
+| ...     | ...    | ...      |
+| key:999 | id:999 | value999 |
+
+
 ## GUI
 Windows：[RedisDesktopManager](https://github.com/lework/RedisDesktopManager-Windows/releases)
 MacOS：[RESP](https://github.com/FuckDoctors/rdm-builder/releases)
