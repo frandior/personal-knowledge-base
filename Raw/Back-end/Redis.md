@@ -474,8 +474,34 @@ public class RedisHandler implements InitializingBean {
 }
 ```
 
+### 键值设计
 
+#### 基本格式
 
+```
+[业务名称]:[数据名称]:[id]
+```
+#### BigKey
+* STRING key value ≥ 10KB
+* ZSET key value zcard ≥ 1000
+* HASH key value getBytes ≥ 100M
+#### 查询方案
+* 查询最大项
+```linux
+redis-cli -a <password> --bugkeys
+```
+* 扫描
+```redis
+scan cursor [key匹配规则] [每次扫描的数量] [key类型]
+```
+* RDB分析：[Redis-Rdb-Tools](https://github.com/sripathikrishnan/redis-rdb-tools.gi)
+
+* 网络监控（云服务）
+
+#### 异步删除(≥4.0)
+```redis
+unlink <key>
+```
 ## GUI
 Windows：[RedisDesktopManager](https://github.com/lework/RedisDesktopManager-Windows/releases)
 MacOS：[RESP](https://github.com/FuckDoctors/rdm-builder/releases)
