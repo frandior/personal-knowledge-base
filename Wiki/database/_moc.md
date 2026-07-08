@@ -1,5 +1,11 @@
 ---
 title: 数据库领域地图
+aliases:
+  - 数据库
+  - Database
+  - SQL
+  - MySQL
+  - Redis
 status: ready
 source:
   - [[../raw/Back-end/SQL.md]]

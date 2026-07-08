@@ -12,7 +12,7 @@ aliases:
   - 强缓存
   - 协商缓存
   - Network
-status: draft
+status: ready
 source: [[../raw/Base/Network.md]]
 tags:
   - domain/base

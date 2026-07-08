@@ -6,7 +6,7 @@ aliases:
   - IDE 配置
   - IDEA 快捷键
   - IDEA 插件
-status: draft
+status: ready
 source: [[../raw/Back-end/Intellij.md]]
 tags:
   - domain/tools

@@ -7,7 +7,7 @@ aliases:
   - 泛型
   - Utility Types
   - 实用类型
-status: draft
+status: ready
 source: [[../raw/Front-end/TS.md]]
 tags:
   - domain/frontend

@@ -7,7 +7,7 @@ aliases:
   - merge
   - worktree
   - stash
-status: draft
+status: ready
 source: [[../raw/Utils/Git.md]]
 tags:
   - domain/tools

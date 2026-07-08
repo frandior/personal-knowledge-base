@@ -11,7 +11,7 @@ aliases:
   - defineModel
   - Teleport
   - Suspense
-status: draft
+status: ready
 source: [[../raw/Front-end/Vue3.md]]
 tags:
   - domain/frontend

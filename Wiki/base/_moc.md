@@ -1,10 +1,14 @@
 ---
 title: 基础理论 · MOC
-status: draft
+status: ready
 aliases:
   - 基础理论
   - 计算机基础
   - base
+source:
+  - [[../raw/Base/Network.md]]
+  - [[../raw/Base/算法.md]]
+  - [[../raw/Base/正则.md]]
 tags:
   - moc
   - domain/base

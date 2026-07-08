@@ -6,7 +6,7 @@ aliases:
   - 打包优化
   - Vite 插件
   - Vite 配置
-status: draft
+status: ready
 source: [[../raw/Front-end/Vite.md]]
 tags:
   - domain/frontend

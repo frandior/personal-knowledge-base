@@ -6,7 +6,7 @@ aliases:
   - Claude
   - Claude 命令行
   - Claude Code 配置
-status: draft
+status: ready
 source: [[../raw/Utils/Claude Code.md]]
 tags:
   - domain/tools

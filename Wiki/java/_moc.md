@@ -1,5 +1,10 @@
 ---
 title: Java 领域地图
+aliases:
+  - Java
+  - java
+  - Java 基础
+  - Java 核心
 status: ready
 source: [[../raw/Back-end/Java.md]]
 tags:

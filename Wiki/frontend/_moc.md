@@ -1,11 +1,15 @@
 ---
 title: 前端技术 · MOC
-status: draft
+status: ready
 aliases:
   - 前端
   - Frontend
   - Vue
   - TypeScript
+source:
+  - [[../raw/Front-end/Vue3.md]]
+  - [[../raw/Front-end/TS.md]]
+  - [[../raw/Front-end/Vite.md]]
 tags:
   - moc
   - domain/frontend

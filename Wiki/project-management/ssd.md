@@ -6,7 +6,7 @@ aliases:
   - spec-driven development
   - Spec → Plan → Task → Code
   - AI 开发工作流
-status: draft
+status: ready
 source: [[../raw/Project Management/Project Management.md]]
 tags:
   - domain/project-management

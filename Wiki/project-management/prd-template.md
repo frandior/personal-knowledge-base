@@ -7,7 +7,7 @@ aliases:
   - 需求文档模板
   - 权限体系
   - 埋点方案
-status: draft
+status: ready
 source: [[../raw/Project Management/PRD-2B.md]]
 tags:
   - domain/project-management

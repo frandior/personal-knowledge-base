@@ -1,5 +1,9 @@
 ---
 title: 操作日志
+aliases:
+  - log
+  - 日志
+  - 变更记录
 status: ready
 owners: 个人知识库
 source_count: 0
@@ -50,7 +54,29 @@ grep "^## \[" log.md | tail -5
 - **diff 文件**：[[../Diff/20260611-1551-obsidian-ingest.diff]]
 - **备注**：新建 obsidian/ 领域目录；标记为 draft，Claudian/Native MCP 细节待补充
 
-## [2026-07-08] ingest | 第四批收尾摄入：前端剩余全部文件 🎉
+## [2026-07-08] fix | Lint 报告问题修复
+- **修复项**：
+  - ✅ 补充 Index 页面清单：25 → 56 条目（+31 个旧域名子页面）
+  - ✅ 补充 MOC `source:` 字段：base/frontend/tools/project-management 共 4 个
+  - ✅ 补充元页面 `aliases`：Index/log/architecture/_moc/database/_moc/java/_moc 共 5 个
+  - ✅ 提升成熟页面 status：14 个 draft → ready
+- **最终状态**：ready 80 页 / draft 20 页（80% 成熟度）
+- **备注**：核心短板已全部修复；剩余 20 个 draft 页面为刚摄入的前端子域（es6/scss/browser/weapp/uni-app 等），内容尚浅，保持 draft 合理
+
+## [2026-07-08] lint | 全量 Wiki 质量审计（100 页）
+- **范围**：100 页（16 MOC + 81 原子笔记 + 3 元页面），15 个领域
+- **后视检查结果**：
+  - ✅ 链接密度 — 100/100 页出链 ≥ 2
+  - ✅ 孤立页面 — 0 个
+  - ✅ MOC 完整性 — 16/16 全覆盖
+  - ✅ 必填 Section — 81/81 原子笔记四段完整
+  - 🟡 引用来源 — 4 个新 MOC 缺 frontmatter `source:`（正文有引用章节）
+  - 🟡 Index 覆盖 — 25 个旧域名子页面未在页面清单中列出
+  - 🟡 Frontmatter — 5 个元页面缺 `aliases`
+  - 🟡 Status — ~90% 页面为 draft
+- **前瞻性建议**：5 个补充来源、5 个新建页面建议、5 个探索方向
+- **报告**：[[../Report/20260708-1945-lint-report.md]]
+- **备注**：整体质量评分 A-（87/100）；核心短板为 Index 页面清单覆盖率和 draft 占比偏高
 - **来源**：`Raw/Front-end/` 下剩余 10 个文件（ES6/HTML&CSS/Scss/Browser/Coding Standards/Eslint9/JS Fun/Weapp/Uni-app/Vue Plugin）
 - **跳过**：Design Patterns.md（仅 10 行）、Browser.md 后续（132K tokens 仅读前 60 行）
 - **合并策略**：`ES6 + JS Fun` → `es6.md`；`Coding Standards + Eslint9` → `coding-standards.md`

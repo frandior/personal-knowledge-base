@@ -1,12 +1,15 @@
 ---
 title: 项目管理 · MOC
-status: draft
+status: ready
 aliases:
   - 项目管理
   - 产品管理
   - PRD
   - 规范驱动开发
   - SSD
+source:
+  - [[../raw/Project Management/Project Management.md]]
+  - [[../raw/Project Management/PRD-2B.md]]
 tags:
   - moc
   - domain/project-management

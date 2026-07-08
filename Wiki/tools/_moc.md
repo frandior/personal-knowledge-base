@@ -1,11 +1,16 @@
 ---
 title: 开发工具 · MOC
-status: draft
+status: ready
 aliases:
   - 开发工具
   - IDE
   - Tool
   - Tools
+source:
+  - [[../raw/Back-end/Intellij.md]]
+  - [[../raw/Utils/Git.md]]
+  - [[../raw/Utils/Claude Code.md]]
+  - [[../raw/Utils/MacOS.md]]
 tags:
   - moc
   - domain/tools

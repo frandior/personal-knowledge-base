@@ -10,7 +10,7 @@ aliases:
   - 内部类
   - 重载
   - 重写
-status: draft
+status: ready
 source: [[../raw/Base/面向对象.md]]
 tags:
   - domain/java
