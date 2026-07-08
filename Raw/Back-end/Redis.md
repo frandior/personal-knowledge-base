@@ -567,6 +567,15 @@ config set lowlog-max-len 1000
 ④ 开启防火墙  
 ⑤ 不要使用Root账户启动Redis  
 ⑥ 尽量不要用默认的端口
+⑦ 保证集群完整性 cluster-require-full-coverage 改为 no，yes会在有插槽不可用的情况下导致整个集群宕掉
+
+### 适用情况
+
+| 部署方式 | QPS范围   |
+| ---- | ------- |
+| 单体   | 5w~10W  |
+| 单体主从 | 20w~30w |
+| 集群   | 30w～60w |
 
 ## GUI
 Windows：[RedisDesktopManager](https://github.com/lework/RedisDesktopManager-Windows/releases)
