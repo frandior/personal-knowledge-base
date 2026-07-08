@@ -518,6 +518,34 @@ config set hash-max-ziplist-entries 1000
 | ...     | ...    | ...      |
 | key:999 | id:999 | value999 |
 
+### Pipeline
+> 批量处理，不具备原子性，单次传输最高1000条，否则容易OOM
+
+集群情况下
+```java
+Map<String，String> map = new HashMap<>();
+map.put(<key>,<value>);
+...
+stringRedisTemplate.opsForValue().multiSet(map);
+stringRedisTemplate.opsForValue().multiGet(<Arrays>);
+```
+
+#### 持久化配置
+
+Redis的持久化虽然可以保证数据安全，但也会带来很多额外的开销，因此持久化请遵循下列建议：
+
+① 用来做缓存的Redis实例尽量不要开启持久化功能  
+② 建议关闭RDB持久化功能，使用AOF持久化  
+③ 利用脚本定期在slave节点做RDB，实现数据备份  
+④ 设置合理的rewrite阈值，避免频繁的bgrewrite  
+⑤ 配置 `no-appendfsync-on-rewrite = yes`，禁止在rewrite期间做aof，避免因AOF引起的阻塞
+
+#### 部署配置：
+
+① Redis实例的物理机要预留足够内存，应对fork和rewrite  
+② 单个Redis实例内存上限不要太大，例如4G或8G。可以加快fork的速度、减少主从同步、数据迁移压力  
+③ 不要与CPU密集型应用部署在一起  
+④ 不要与高硬盘负载应用一起部署。例如：数据库、消息队列
 
 ## GUI
 Windows：[RedisDesktopManager](https://github.com/lework/RedisDesktopManager-Windows/releases)
