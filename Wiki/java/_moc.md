@@ -15,6 +15,7 @@ Java 核心语言基础：内存模型、数据类型、集合框架、Stream、
 |------|------|--------|
 | [[java/jvm-memory]] | 栈/堆/元空间分配规则，GC ROOTs | 基础 |
 | [[java/java-data-types]] | 基本类型·引用类型·包装类·自动拆装箱 | 基础 |
+| [[java/java-oop]] | 封装继承多态·static/final/abstract·接口演进·内部类 | 基础 |
 | [[java/java-collections]] | ArrayList·HashMap·数组+链表+红黑树 | 基础 |
 | [[java/java-stream]] | filter/map/collect 函数式数据处理 | 进阶 |
 | [[java/java-io]] | 字节流·字符流·缓冲流·NIO | 基础 |

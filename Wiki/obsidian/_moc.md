@@ -16,6 +16,11 @@ tags:
 | 笔记 | 说明 |
 |------|------|
 | [[obsidian/obsidian-basics]] | Obsidian 环境搭建、仓库结构、插件生态与网页剪藏 |
+| [[obsidian/zettelkasten]] | 原子笔记法（Zettelkasten）：标准化知识管理方法论 |
+
+## 引用来源
+- [[../raw/Utils/Obsidian.md]]
+- [[../raw/Utils/Zettelkasten （原子笔记法）.md]]
 
 ## 关联笔记
 

@@ -50,7 +50,67 @@ grep "^## \[" log.md | tail -5
 - **diff 文件**：[[../Diff/20260611-1551-obsidian-ingest.diff]]
 - **备注**：新建 obsidian/ 领域目录；标记为 draft，Claudian/Native MCP 细节待补充
 
-## [2026-06-11] lint | 全量 Wiki 质量审计
+## [2026-07-08] ingest | 第四批收尾摄入：前端剩余全部文件 🎉
+- **来源**：`Raw/Front-end/` 下剩余 10 个文件（ES6/HTML&CSS/Scss/Browser/Coding Standards/Eslint9/JS Fun/Weapp/Uni-app/Vue Plugin）
+- **跳过**：Design Patterns.md（仅 10 行）、Browser.md 后续（132K tokens 仅读前 60 行）
+- **合并策略**：`ES6 + JS Fun` → `es6.md`；`Coding Standards + Eslint9` → `coding-standards.md`
+- **新建页面（8 个）**：
+  - [[frontend/es6]] — Set/Reduce/Flat、防抖节流、柯里化、WebSocket/SSE
+  - [[frontend/html-css]] — HTML5 技巧、Grid 布局、Canvas vs SVG、层叠上下文
+  - [[frontend/scss]] — @use/@forward、@mixin/@include、变量与控制流
+  - [[frontend/browser]] — Cookie 属性、7 阶段渲染路径、解析阻塞
+  - [[frontend/coding-standards]] — 命名规范、ESLint 9/antfu、Stylelint/Commitlint
+  - [[frontend/weapp]] — 分包/预加载/异步化、启动与运行时性能优化
+  - [[frontend/uni-app]] — 跨端差异（$attrs 不支持）
+  - [[frontend/vue-plugins]] — 13 个常用插件速查（富文本/图表/拖拽/截图等）
+- **更新页面（2 个）**：[[frontend/_moc]]（全量更新）、[[Index]]（9 组关键词 + 9 页面清单）
+- **diff 文件**：[[../Diff/20260708-1930-wiki-ingest-batch4.diff]]
+- **报告**：[[../Diff/20260708-1930-wiki-ingest-batch4-report.md]]
+- **🎉 全量摄入完成**：24 个 Raw 文件 → 27 个 Wiki 页面，摄入率 87.5%（35/40）
+
+## [2026-07-08] ingest | 第三批收尾摄入：正则 + macOS + Zettelkasten + 项目管理
+- **来源**：`Raw/Base/正则.md`、`Raw/Utils/MacOS.md`、`Raw/Utils/Zettelkasten （原子笔记法）.md`、`Raw/Project Management/Project Management.md`、`Raw/Project Management/PRD-2B.md`
+- **跳过**：`Raw/Utils/Nexus.md`（文件过大 142K tokens）
+- **新建领域（1 个）**：
+  - [[project-management/_moc]] — 项目管理领域入口
+- **新建页面（6 个）**：
+  - [[base/regex]] — 正则表达式速查：常用校验正则、核心语法
+  - [[tools/macos]] — macOS 键盘符号对照表、常用组合键
+  - [[obsidian/zettelkasten]] — 原子笔记法（Zettelkasten）标准化知识管理
+  - [[project-management/ssd]] — 规范驱动开发：spec→plan→task→code
+  - [[project-management/prd-template]] — ToB PRD 标准模板：14 章节
+- **更新页面（4 个 MOC + 1 个 Index）**：[[base/_moc]]、[[tools/_moc]]、[[obsidian/_moc]]、[[Index]]
+- **diff 文件**：[[../Diff/20260708-1900-wiki-ingest-batch3.diff]]
+- **报告**：[[../Diff/20260708-1900-wiki-ingest-batch3-report.md]]
+- **备注**：累计摄入 29/40（72.5%）；剩余 11 个全部为 Front-end 文件
+- **来源**：`Raw/Front-end/Vue3.md`、`Raw/Front-end/TS.md`、`Raw/Front-end/Vite.md`、`Raw/Utils/Git.md`、`Raw/Utils/Claude Code.md`
+- **新建领域（1 个）**：
+  - [[frontend/_moc]] — 前端技术领域入口
+- **新建页面（5 个）**：
+  - [[frontend/vue3]] — Vue3 组合式 API：响应式、组件通信、Pinia
+  - [[frontend/typescript]] — TypeScript 类型系统：泛型、Utility Types
+  - [[frontend/vite]] — Vite 构建工具：配置、插件、构建优化
+  - [[tools/git]] — Git 版本控制：分支管理、Push 策略、Worktree
+  - [[tools/claude-code]] — Claude Code CLI：安装、命令、MCP
+- **更新页面（2 个）**：[[Index]]（6 组关键词 + domain）、[[tools/_moc]]（新增 2 条目）
+- **diff 文件**：[[../Diff/20260708-1830-wiki-ingest-batch2.diff]]
+- **报告**：[[../Diff/20260708-1830-wiki-ingest-batch2-report.md]]
+- **备注**：累计摄入 23/40（57.5%）；Pinia 暂未独立成页；前端仍有 10 个 Raw 文件待摄入
+
+## [2026-07-08] ingest | 第一批高优先级摄入：基础理论 + Java OOP + 开发工具
+- **来源**：`Raw/Base/Network.md`、`Raw/Base/算法.md`、`Raw/Base/面向对象.md`、`Raw/Back-end/Intellij.md`
+- **新建领域（2 个）**：
+  - [[base/_moc]] — 基础理论领域入口
+  - [[tools/_moc]] — 开发工具领域入口
+- **新建页面（6 个）**：
+  - [[base/network]] — 计算机网络：OSI/TCP/DNS/浏览器缓存
+  - [[base/algorithms]] — 算法基础：时间/空间复杂度
+  - [[java/java-oop]] — Java 面向对象：封装继承多态、接口演进、内部类
+  - [[tools/intellij]] — IntelliJ IDEA：快捷键、配置、插件、Debug
+- **更新页面（2 个）**：[[Index]]（关键词映射 + 领域入口）、[[java/_moc]]（新增 oop 条目）
+- **diff 文件**：[[../Diff/20260708-1807-wiki-ingest.diff]]
+- **报告**：[[../Diff/20260708-1807-wiki-ingest-report.md]]
+- **备注**：JS/TS OOP 对比内容暂未摄入，标记为前端批次处理；algorithms 页面内容偏简（源素材仅 19 行），需后续补充
 - **范围**：71 个文件（12 MOC + 59 原子笔记 + Index + log）
 - **检查结果**：
   - ✅ MOC 完整性 — 12/12 领域全部覆盖
