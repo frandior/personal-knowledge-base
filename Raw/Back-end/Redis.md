@@ -548,6 +548,7 @@ Redis的持久化虽然可以保证数据安全，但也会带来很多额外的
 ④ 不要与高硬盘负载应用一起部署。例如：数据库、消息队列
 
 #### 慢查询配置
+
 * slowlog-log-slower-than：判定慢查询的阈值，默认10000，改成1000；
 * slowlog-max-len：慢查询日志，默认128，改成1000；
 ```redis
@@ -557,6 +558,16 @@ config set lowlog-max-len 1000
 * slowlog len：查询慢查询日志长度
 * slowlog get\[n]：读取n条日志
 * slowlog reset：清空慢查询列表
+
+#### 命令及安全配置
+
+① Redis一定要设置密码  
+② 禁止线上使用下面命令：`keys`、`flushall`、`flushdb`、`config set`等命令。可以利用`rename-command`禁用。  
+③ `bind`：限制网卡，禁止外网网卡访问  
+④ 开启防火墙  
+⑤ 不要使用Root账户启动Redis  
+⑥ 尽量不要用默认的端口
+
 ## GUI
 Windows：[RedisDesktopManager](https://github.com/lework/RedisDesktopManager-Windows/releases)
 MacOS：[RESP](https://github.com/FuckDoctors/rdm-builder/releases)
