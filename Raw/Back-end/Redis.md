@@ -540,13 +540,23 @@ Redis的持久化虽然可以保证数据安全，但也会带来很多额外的
 ④ 设置合理的rewrite阈值，避免频繁的bgrewrite  
 ⑤ 配置 `no-appendfsync-on-rewrite = yes`，禁止在rewrite期间做aof，避免因AOF引起的阻塞
 
-#### 部署配置：
+#### 部署配置
 
 ① Redis实例的物理机要预留足够内存，应对fork和rewrite  
 ② 单个Redis实例内存上限不要太大，例如4G或8G。可以加快fork的速度、减少主从同步、数据迁移压力  
 ③ 不要与CPU密集型应用部署在一起  
 ④ 不要与高硬盘负载应用一起部署。例如：数据库、消息队列
 
+#### 慢查询配置
+* slowlog-log-slower-than：判定慢查询的阈值，默认10000，改成1000；
+* slowlog-max-len：慢查询日志，默认128，改成1000；
+```redis
+config set slowlog-log-slower-than 1000
+config set lowlog-max-len 1000
+```
+* slowlog len：查询慢查询日志长度
+* slowlog get\[n]：读取n条日志
+* slowlog reset：清空慢查询列表
 ## GUI
 Windows：[RedisDesktopManager](https://github.com/lework/RedisDesktopManager-Windows/releases)
 MacOS：[RESP](https://github.com/FuckDoctors/rdm-builder/releases)
