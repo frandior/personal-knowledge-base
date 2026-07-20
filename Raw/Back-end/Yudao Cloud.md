@@ -63,6 +63,9 @@ yudao-module-xxx 修改convert之后需要,重新编译：
 @SpringBootApplication(scanBasePackages = {"${yudao.info.base-package}.server", "${yudao.info.base-package}.module","xxx.xxx.xxx"},
 ```
 
+## 新建模块
+
+1. File -> new -> module
 
 ## 免登陆配置
 
