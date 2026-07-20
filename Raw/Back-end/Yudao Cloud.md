@@ -66,6 +66,227 @@ yudao-module-xxx 修改convert之后需要,重新编译：
 ## 新建模块
 
 1. File -> new -> module
+2. 新建的module修改 version`${revision}`、name `${project.artifactId}`、description
+```pom.xml
+<parent>  
+    <groupId>cn.iocoder.cloud</groupId>  
+    <artifactId>yudao</artifactId>  
+    <version>${revision}</version>  
+</parent>
+
+<name>${project.artifactId}</name>  
+<description>  
+    新模块介绍
+</description>
+```
+3. 新建API子模块
+4. 修改子模块pom，同2，多一个打包方式，删除\<properties>
+```pom.xml
+<packaging>jar</packaging>
+```
+5. 添加依赖
+```pom.xml
+<dependencies>  
+    <dependency>  
+        <groupId>cn.iocoder.cloud</groupId>  
+        <artifactId>yudao-common</artifactId>  
+    </dependency>  
+</dependencies>
+```
+6. java文件下添加包 `cn.iocoder.yudao.module.<业务名>`
+7. 新建文件夹api和enums
+8. 新建biz子模块，同4
+9. 添加依赖
+```pom.xml
+
+<dependencies>
+ <!-- Spring Cloud 基础 -->
+	<dependency>
+		<groupId>cn.iocoder.cloud</groupId>
+		<artifactId>yudao-spring-boot-starter-env</artifactId>
+	</dependency>
+
+	<!-- 依赖服务 -->
+	<dependency>
+		<groupId>cn.iocoder.cloud</groupId>
+		<artifactId>yudao-module-system-api</artifactId>
+		<version>${revision}</version>
+	</dependency>
+	<dependency>
+		<groupId>cn.iocoder.cloud</groupId>
+		<artifactId>yudao-module-infra-api</artifactId>
+		<version>${revision}</version>
+	</dependency>
+
+	<dependency>
+		<groupId>cn.iocoder.cloud</groupId>
+		<artifactId>yudao-module-demo-api</artifactId>
+		<version>${revision}</version>
+	</dependency>
+
+	<!-- 业务组件 -->
+	<dependency>
+		<groupId>cn.iocoder.cloud</groupId>
+		<artifactId>yudao-spring-boot-starter-biz-data-permission</artifactId>
+	</dependency>
+	<dependency>
+		<groupId>cn.iocoder.cloud</groupId>
+		<artifactId>yudao-spring-boot-starter-biz-tenant</artifactId>
+	</dependency>
+
+	<!-- Web 相关 -->
+	<dependency>
+		<groupId>cn.iocoder.cloud</groupId>
+		<artifactId>yudao-spring-boot-starter-web</artifactId>
+	</dependency>
+
+	<dependency>
+		<groupId>cn.iocoder.cloud</groupId>
+		<artifactId>yudao-spring-boot-starter-security</artifactId>
+	</dependency>
+
+	<!-- DB 相关 -->
+	<dependency>
+		<groupId>cn.iocoder.cloud</groupId>
+		<artifactId>yudao-spring-boot-starter-mybatis</artifactId>
+	</dependency>
+
+	<dependency>
+		<groupId>cn.iocoder.cloud</groupId>
+		<artifactId>yudao-spring-boot-starter-redis</artifactId>
+	</dependency>
+
+	<!-- RPC 远程调用相关 -->
+	<dependency>
+		<groupId>cn.iocoder.cloud</groupId>
+		<artifactId>yudao-spring-boot-starter-rpc</artifactId>
+	</dependency>
+
+	<!-- Registry 注册中心相关 -->
+	<dependency>
+		<groupId>com.alibaba.cloud</groupId>
+		<artifactId>spring-cloud-starter-alibaba-nacos-discovery</artifactId>
+	</dependency>
+
+	<!-- Config 配置中心相关 -->
+	<dependency>
+		<groupId>com.alibaba.cloud</groupId>
+		<artifactId>spring-cloud-starter-alibaba-nacos-config</artifactId>
+	</dependency>
+
+	<!-- Job 定时任务相关 -->
+	<dependency>
+		<groupId>cn.iocoder.cloud</groupId>
+		<artifactId>yudao-spring-boot-starter-job</artifactId>
+	</dependency>
+
+	<!-- 消息队列相关 -->
+	<dependency>
+		<groupId>cn.iocoder.cloud</groupId>
+		<artifactId>yudao-spring-boot-starter-mq</artifactId>
+	</dependency>
+
+	<!-- Test 测试相关 -->
+	<dependency>
+		<groupId>cn.iocoder.cloud</groupId>
+		<artifactId>yudao-spring-boot-starter-test</artifactId>
+	</dependency>
+
+	<!-- 工具类相关 -->
+	<dependency>
+		<groupId>cn.iocoder.cloud</groupId>
+		<artifactId>yudao-spring-boot-starter-excel</artifactId>
+	</dependency>
+
+	<!-- 监控相关 -->
+	<dependency>
+		<groupId>cn.iocoder.cloud</groupId>
+		<artifactId>yudao-spring-boot-starter-monitor</artifactId>
+	</dependency>
+</dependencies>
+```
+9.  java文件下添加包 `cn.iocoder.yudao.module.<业务名>`
+10. 新建功能包
+```
+cn.iocoder.yudao.module.<业务名>
+├── api
+├── controller
+│   └── admin
+│   └── app
+├── enums
+├── convert
+├── dal
+├── job
+├── framework
+└── enums
+```
+11. 新建安全配置类
+
+``` java
+//SecurityConfiguration.java
+
+package cn.iocoder.yudao.module.<业务名>.framework.security.config;
+
+import cn.iocoder.yudao.framework.security.config.AuthorizeRequestsCustomizer;
+import cn.iocoder.yudao.module.infra.enums.ApiConstants;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.config.annotation.web.configurers.AuthorizeHttpRequestsConfigurer;
+
+/**
+ * 模块的 Security 配置
+ */
+@Configuration(proxyBeanMethods = false)
+public class SecurityConfiguration {
+
+    @Bean
+    public AuthorizeRequestsCustomizer authorizeRequestsCustomizer() {
+        return new AuthorizeRequestsCustomizer() {
+
+            @Override
+            public void customize(AuthorizeHttpRequestsConfigurer<HttpSecurity>.AuthorizationManagerRequestMatcherRegistry registry) {
+                // Druid 监控
+                registry.requestMatchers("/druid/**").permitAll();
+                // Spring Boot Actuator 的安全配置
+                registry.requestMatchers("/actuator").permitAll()
+                        .requestMatchers("/actuator/**").permitAll();
+                // RPC 服务的安全配置
+                registry.requestMatchers(ApiConstants.PREFIX + "/**").permitAll();
+            }
+
+        };
+    }
+
+}
+```
+12. 新增启动类
+```java
+package cn.iocoder.yudao.module.<业务名>;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+/**
+ * 项目的启动类
+ *
+ * @author 芋道源码
+ */
+@SpringBootApplication
+public class <业务名>ServerApplication {
+
+    public static void main(String[] args) {
+        SpringApplication.run(DemoServerApplication.class, args);
+    }
+
+}
+
+```
+13. 在 `resources` 目录下，新建配置文件 application.yaml 和其他环境配置文件，注意需要修改如下信息：
+	* spring.application.name
+	* spring.server.port
+	* 
 
 ## 免登陆配置
 
