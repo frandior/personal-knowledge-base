@@ -308,12 +308,10 @@ private static final String TITLE = "芋道管理系统";
 5. 数据库重新导入sql文件
 
 
+## 校验配置
+### 免校验
 
-## 免登陆配置
-
-*   application.yaml
-
-
+*  application.yaml
 ```java
 yudao:
     security:
@@ -323,11 +321,10 @@ yudao:
 
 *  注解
 ```java
-@permitAll
+@PermitAll
 ```
 
-
-## 校验登录
+### 校验登录
 
 *  注解
 ```java
