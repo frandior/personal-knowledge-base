@@ -292,6 +292,14 @@ public class <业务名>ServerApplication {
 	* spring.minio
 14. 打开 Maven 菜单，点击刷新按钮，让引入的 Maven 依赖生效
 
+
+## 一键改包
+1. 打开 yudao-server
+2. 
+
+
+
+
 ## 免登陆配置
 
 *   application.yaml
