@@ -286,7 +286,11 @@ public class <业务名>ServerApplication {
 13. 在 `resources` 目录下，新建配置文件 application.yaml 和其他环境配置文件，注意需要修改如下信息：
 	* spring.application.name
 	* spring.server.port
-	* 
+	* spring.datasource
+	* spring.redis
+	* spring.cloud.nacos
+	* spring.minio
+14. 打开 Maven 菜单，点击刷新按钮，让引入的 Maven 依赖生效
 
 ## 免登陆配置
 
