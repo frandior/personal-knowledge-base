@@ -294,9 +294,18 @@ public class <业务名>ServerApplication {
 
 
 ## 一键改包
-1. 打开 yudao-server
-2. 
-
+1. 打开 yudao-gateway/test/ProjectReactor.class
+2. 填写 `groupIdNew`、`artifactIdNew`、`packageNameNew`、`titleNew` 属性。
+```java
+//ProjectReactor.class
+private static final String GROUP_ID = "cn.iocoder.cloud";  
+private static final String ARTIFACT_ID = "yudao";  
+private static final String PACKAGE_NAME = "cn.iocoder.yudao";  
+private static final String TITLE = "芋道管理系统";
+```
+3. 运行测试方法
+4. mavern打包package
+5. 数据库重新导入sql文件
 
 
 
