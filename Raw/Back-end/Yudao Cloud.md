@@ -309,7 +309,7 @@ private static final String TITLE = "芋道管理系统";
 
 
 ## 校验配置
-### 免校验
+### token校验
 
 *  application.yaml
 ```java
@@ -321,14 +321,18 @@ yudao:
 
 *  注解
 ```java
+//免校验
 @PermitAll
+//免校验配置中指定接口需要校验
+@PreAuthenticated
 ```
 
-### 校验登录
+### 租户校验
 
 *  注解
 ```java
-@PreAuthenticated
+//免校验
+@TenantIgnore
 ```
 
 ## 自定义规则
