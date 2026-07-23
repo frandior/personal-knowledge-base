@@ -317,7 +317,7 @@ spring:
                 - id: user-service #路由标示，必须唯一，可以用应用名
                   uri: lb://userservice #路由的目标地址，可以用应用名
                   predicates: # 路由断言，判断请求是否符合规则
-                    - Path=/user/** #路径断言，判断路径是否是以/user开头，如果是则符合
+                    - Path=/user/** #路径断言，@RequestMapping配置的统一路径 或 Rpc的ApiConstants的PREFIX
                 #  filters:
                 #    - AddRequestHeader=<key>,<value>
                 - id:order-service
