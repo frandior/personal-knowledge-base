@@ -339,6 +339,6 @@ yudao:
 
 * 抽象类 AuthorizeRequestsCustomizer
 
-## 三方登录依赖
+## 三方登录对接平台
 
 JustAuth
