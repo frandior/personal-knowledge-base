@@ -40,14 +40,6 @@ Apifox MCP Server 可以将项目内的 API 文档提供给 AI 使用。
 
   </Step>
       
-  <Step title="复制项目内的 MCP 配置">
-   你可以打开任意接口，通过 “AI 编程” 入口来复制 MCP 配置
-    <Background>
-    
-![03-apifox.gif](https://api.apifox.com/api/v1/projects/5097254/resources/546120/image-preview)
-    </Background>
-
-  </Step>
 </Steps>
 
 
@@ -56,7 +48,6 @@ Apifox MCP Server 可以将项目内的 API 文档提供给 AI 使用。
 <Steps>
   <Step title="编辑 MCP 配置文件">
     打开最新版 Trae 编辑器，点击右上角 「AI 侧栏 -> 设置」图标，选择「MCP」选项，点击「+ 添加 MCP Servers」按钮。
-      
 <Background>
 ![CleanShot 2025-04-24 at 11.44.50@2x.png](https://api.apifox.com/api/v1/projects/5097254/resources/517858/image-preview)
 </Background>
